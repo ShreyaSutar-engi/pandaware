@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model the PandaWare finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html">Understand it</a><a href="model.html" aria-current="page">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Model it yourself / The finger</div>
+  <div class="intro">
+    <div>
+      <h1>Model the finger in nine features</h1>
+      <p>Build the finger mid segment from scratch in Onshape, in the same order and with the same feature names as the real document. Each step shows the new feature in green. Then turn it into the fingertip.</p>
+    </div>
+    <div class="tally"><div><b>9</b>features</div><div><b>2.94 cm³</b>finished volume</div><div><b>0.02 cm³</b>off the real part</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Model it yourself</h3>
+    <ol><li><a href="model.html" aria-current="page">The finger</a></li><li><a href="model-thumb.html">The thumb</a></li><li><a href="model-palm.html">The palm and plates</a></li><li><a href="model-forearm.html">The forearm</a></li></ol>
+    <h3>On this page</h3>
+    <ol><li><a href="#setup">Before you start</a></li><li><a href="#steps">Nine features</a></li><li><a href="#check">Check your part</a></li><li><a href="#tip">Turn it into a tip</a></li><li><a href="#hardware">Pins and fast stops</a></li></ol>
+  </div></aside>
+
+  <div>
+    <section id="setup">
+      <h2>Before you start</h2>
+      <p>Make a free Onshape account, create a new document, and set its units to millimetres. Build the finger with its length running up the Z axis and its centre on the origin, so you can mirror and pattern things later. Keep the <a href="https://cad.onshape.com/documents/b450171475574582684c4799/w/47c66a47570dffaa651a1c7d/e/b9e216c0da2b00b43451ac80">finished finger document</a> open in another tab to compare as you go.</p>
+      <div class="note">These steps follow the feature list in the real FINGER-MID-002 document, top to bottom, and use the same names. The step images come from a rebuild that lands within 0.02 cm³ of the real part.</div>
+    </section>
+
+    <section id="steps">
+      <h2>Nine features</h2>
+      <div id="stepList"></div>
+    </section>
+
+    <section id="check">
+      <h2>Check your part</h2>
+      <p>Open <span class="kbd">Mass properties</span> and <span class="kbd">Measure</span> and compare against these. If your volume is off by more than a few hundredths, one of the cuts is probably the wrong depth.</p>
+      <div class="check2">
+        <div><b>2.94 cm³</b>volume</div>
+        <div><b>40 × 15 × 12 mm</b>bounding box</div>
+        <div><b>30.5 mm</b>between the two pin holes</div>
+        <div><b>0.5 mm</b>tab clearance in the joint gap, per side</div>
+      </div>
+    </section>
+
+    <section id="tip">
+      <h2>Turn it into a tip</h2>
+      <div class="duo">
+        <div>
+          <p>The tip, FINGER-TIP-001, uses the same variables and the same joint, but its shape comes from a side profile instead of a straight bar. In the real document it goes like this:</p>
+          <ol class="path">
+            <li><b>Base and Top</b>Extrude the base 10 mm. Then sketch the side profile, named Top in the real file: a 16 mm radius arc for the end and a long 87 mm radius curve along the back, placed with 11 mm and 26 mm dimensions. Extrude it 10 mm each way, symmetric, and add it to the base.</li>
+            <li><b>Joint Gap and Pin Hole</b>Cut a 5.5 mm joint gap, 10 mm deep, and a <b>#pin</b> hole 3.5 mm up, same as the mid.</li>
+            <li><b>Shape and round</b>Trim the profile with a 30 mm circle cut and a second cut (Sketch 6), then round the end with 3 mm fillets.</li>
+            <li><b>Tendon holes</b>Sketch a <b>#tube</b> circle on two planes, the Back Tendon Hole and the Front Tendon Hole, then <b>Loft</b> between them with <b>Remove</b>. That makes one curved channel through the tip instead of two straight holes.</li>
+            <li><b>Band Hole</b>Add a 1 mm chamfer, then a <b>#band</b> hole straight through, and a 3.5 mm counterbore 5 mm deep on one side. That is where the end of the band is tied off.</li>
+          </ol>
+
+        </div>
+        <img src="img/finger_tip.jpg" width="900" height="640" alt="The finished fingertip on the print bed." loading="lazy">
+      </div>
+    </section>
+
+    <section id="hardware">
+      <h2>Pins and fast stops</h2>
+      <p>Both are in their own Part Studio and take about a minute each.</p>
+      <div class="check2">
+        <div><b>Joint pin</b>Sketch a 2 mm circle and extrude it 20 mm. That leaves 2.5 mm sticking out each side of a 15 mm finger.</div>
+        <div><b>Fast stop</b>Sketch a 5 mm circle with a 2.2 mm circle inside it and extrude 3 mm. The 2.2 mm bore slides over the end of the 2 mm pin.</div>
+      </div>
+    </section>
+
+    <div class="next"><a href="understand.html">How the parts are designed<small>Back to Understand it</small></a><a href="model-thumb.html">Model the thumb<small>Next</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+<script>
+{
+const S=[
+ {img:"s1_base",h:"Base",p:"Every finger segment starts as the same rounded bar.",
+  d:["Make three variables first: <b>#pin</b> = 2.3 mm, <b>#tube</b> = 2.8 mm, <b>#band</b> = 2.1 mm. Every hole later uses one of these","Sketch on the <b>Top</b> plane and draw a <b>Slot</b> with a 3 mm centre line and a 12 mm width. That makes it 15 × 12 mm overall","<b>Extrude</b> 27 mm"],
+  w:"The variables mean that if your printer makes holes too small, you change one number and every pin hole, tendon hole or band hole updates."},
+ {img:"s2_jointgap",h:"Joint Gap",p:"The base of the segment gets a slot for the previous segment's tab.",
+  d:["Sketch on the <b>Top</b> plane","Draw a rectangle 5.5 mm wide, centred, running past both sides of the part","<b>Extrude</b>, <b>Remove</b>, 11.5 mm up from the base"],
+  w:"The tab you add in step 6 is 4.5 mm, so 5.5 mm leaves 0.5 mm on each side for it to swing without rubbing."},
+ {img:"s3_bottompin",h:"Bottom Pin Hole",p:"A hole across both walls of the joint gap, for the joint pin.",
+  d:["Sketch on the side face of the part","Draw a circle of diameter <b>#pin</b>, 3.5 mm up from the base","<b>Extrude</b>, <b>Remove</b>, <b>Through all</b>, in both directions"],
+  w:"The pin is 2 mm, so a 2.3 mm hole lets it turn freely even though printed holes come out a little small."},
+ {img:"s4_bandgap",h:"Band Gap",p:"Two pockets on one face. This is where the elastic band runs.",
+  d:["Sketch on the <b>Front</b> plane","Draw two rectangles 9 mm wide and 7.5 mm long, starting 7 mm from the base, with 2 mm between them","<b>Extrude</b>, <b>Remove</b>, 8 mm deep"],
+  w:"The 2 mm strip left between the pockets is a rib. The next step drills the tendon through it."},
+ {img:"s5_tendonhole",h:"Tendon Hole",p:"A hole along the finger, through the rib. The green ring is inside the rib, between the pockets.",
+  d:["Sketch on the face of the first pocket where it meets the rib","Draw a circle of diameter <b>#tube</b>","<b>Extrude</b>, <b>Remove</b>, 3 mm, so it goes all the way through the 2 mm rib"],
+  w:"Cutting 3 mm into a 2 mm rib makes sure the hole breaks cleanly into the second pocket."},
+ {img:"s6_tab",h:"Tab",p:"The far end of the segment narrows into a tab. This is what slides into the next segment's joint gap.",
+  d:["Sketch on the top face of the bar","Draw a rectangle 4.5 mm wide, centred, across the full depth of the part","<b>Extrude</b>, <b>Add</b>, 13 mm"],
+  w:"The finished segment is now 40 mm long."},
+ {img:"s7_toppin",h:"Top Pin Hole",p:"The pin hole for the next joint, through the tab.",
+  d:["Sketch on the side face of the tab","Draw a circle of diameter <b>#pin</b>, 6 mm down from the end","<b>Extrude</b>, <b>Remove</b>, <b>Through all</b>"],
+  w:"The two pin holes end up 30.5 mm apart. That is the length of one finger segment, pin to pin."},
+ {img:"s8_roundtab",h:"Round the tab",p:"The square end of the tab gets rounded off around the top pin hole, so it can turn inside the next segment.",
+  d:["Sketch on the side face of the tab","Draw the corners to cut away, so what is left is a round end centred on the top pin hole, about 6 mm in radius","<b>Extrude</b>, <b>Remove</b>, <b>Through all</b>","Add a 0.5 mm <b>Chamfer</b> to the edges where the tab meets the bar"],
+  w:"A square tab would hit the bottom of the next segment's joint gap as the finger bends. A round one stays clear the whole way."},
+ {img:"s9_bandhole",h:"Band Hole",p:"Two holes from the solid face into the second pocket, for the elastic band. This view is from underneath.",
+  d:["Sketch on the solid face opposite the pockets","Draw two circles of diameter <b>#band</b>, 4 mm apart, centred on the second pocket","<b>Extrude</b>, <b>Remove</b>, <b>Through all</b>","Finish with 0.5 mm <b>Chamfers</b> on the remaining sharp edges"],
+  w:"The band loops through these two holes, so it stays anchored to each segment."}
+];
+
+document.getElementById("stepList").innerHTML=S.map((s,i)=>`<article class="step" id="step-${i+1}">
+ <div class="no">${i+1}</div>
+ <img src="img/${s.img}.jpg" width="1200" height="760" alt="Step ${i+1}: ${s.h.toLowerCase()}, new feature shown in green" loading="${i<2?'eager':'lazy'}">
+ <div><h3>${s.h}</h3><p>${s.p}</p><ul class="do">${s.d.map(x=>`<li>${x}</li>`).join("")}</ul><div class="why">${s.w}</div></div></article>`).join("");
+}
+</script>
+</body>
+</html>

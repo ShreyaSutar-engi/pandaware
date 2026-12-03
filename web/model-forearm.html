@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model the PandaWare forearm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html">Understand it</a><a href="model.html" aria-current="page">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Model it yourself / The forearm</div>
+  <div class="intro">
+    <div>
+      <h1>Model the forearm</h1>
+      <p>The forearm is the base everything mounts to. It is a long tray with a floor, three walls and a set of hole patterns.</p>
+    </div>
+    <div class="tally"><div><b>6</b>features</div><div><b>193 mm</b>long</div><div><b>203 cm³</b>volume</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Model it yourself</h3>
+    <ol><li><a href="model.html">The finger</a></li><li><a href="model-thumb.html">The thumb</a></li><li><a href="model-palm.html">The palm and plates</a></li><li><a href="model-forearm.html" aria-current="page">The forearm</a></li></ol>
+    <h3>On this page</h3>
+    <ol><li><a href="#setup">Before you start</a></li><li><a href="#steps">Six features</a></li><li><a href="#check">Check your part</a></li></ol>
+  </div></aside>
+  <div>
+    <section id="setup">
+      <h2>Before you start</h2>
+      <p>The forearm is in Part Studio 4 in the <a href="https://cad.onshape.com/documents/01846624b9cea47c0def8825/w/19642d9b3fb19bd6c92f9745/e/d36f97e750e6c12147f5b1d7">source document</a>, alongside the palm. It is the simplest big part: one extrude for the floor, one for the walls, then holes.</p>
+      <div class="note">The green on each picture marks where that feature is on the finished part.</div>
+    </section>
+    <section id="steps">
+      <h2>Six features</h2>
+      <article class="step" id="fa-1">
+ <div class="no">1</div>
+ <img src="img/p_fa1.jpg" width="1200" height="760" alt="Base and walls, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Base and walls</h3><p>A tray: a flat floor with walls on both long sides and the far end.</p><ul class="do"><li>Sketch the floor outline, 193 mm long, tapering from about 115 mm wide at the far end to about 81 mm at the wrist (Sketch 39)</li><li><b>Extrude</b> 8 mm</li><li>Sketch the walls, 5 mm thick along both sides and 10 mm at the far end (Sketch 61), and <b>Extrude</b> 20 mm up</li></ul><div class="why">Everything else in the hand mounts to this part.</div></div></article>
+<article class="step" id="fa-2">
+ <div class="no">2</div>
+ <img src="img/p_fa2.jpg" width="1200" height="760" alt="Wrist end, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Wrist end</h3><p>The open end where the palm sits.</p><ul class="do"><li>Leave the wrist end open between two short wall blocks, so the palm's wrist end can sit on the floor between them</li></ul></div></article>
+<article class="step" id="fa-3">
+ <div class="no">3</div>
+ <img src="img/p_fa3.jpg" width="1200" height="760" alt="Wrist holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Wrist holes</h3><p>Three holes near the wrist.</p><ul class="do"><li>Three 4 mm holes through the floor, 15 mm apart, near the wrist</li></ul><div class="why">They sit under the palm's 7 mm slot.</div></div></article>
+<article class="step" id="fa-4">
+ <div class="no">4</div>
+ <img src="img/p_fa4.jpg" width="1200" height="760" alt="Corner holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Corner holes</h3><p>Four holes through the full height.</p><ul class="do"><li>4 mm holes through the floor and walls at the four corners</li></ul></div></article>
+<article class="step" id="fa-5">
+ <div class="no">5</div>
+ <img src="img/p_fa5.jpg" width="1200" height="760" alt="Board mounting holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Board mounting holes</h3><p>Two sets of holes through the floor for the electronics (Sketch 62).</p><ul class="do"><li>Eight 3.6 mm holes</li><li>Four 3.2 mm holes</li></ul><div class="why">These take heat-set inserts, so the boards screw down into brass threads.</div></div></article>
+<article class="step" id="fa-6">
+ <div class="no">6</div>
+ <img src="img/p_fa6.jpg" width="1200" height="760" alt="Battery slots, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Battery slots</h3><p>Rectangular slots through the floor for zip ties.</p><ul class="do"><li>Two rows of four 2 × 5 mm slots</li></ul><div class="why">Zip ties thread through these to strap the battery to the floor.</div></div></article>
+    </section>
+    <section id="check">
+      <h2>Check your part</h2>
+      <div class="check2">
+        <div><b>203 cm³</b>volume</div>
+        <div><b>115 × 193 × 28 mm</b>bounding box</div>
+        <div><b>8 mm</b>floor</div>
+        <div><b>5 mm</b>walls</div>
+      </div>
+    </section>
+    <div class="next"><a href="model-palm.html">Model the palm and plates<small>Back</small></a><a href="understand.html">How the parts are designed<small>Go to Understand it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>

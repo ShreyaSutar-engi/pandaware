@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model the PandaWare thumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html">Understand it</a><a href="model.html" aria-current="page">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Model it yourself / The thumb</div>
+  <div class="intro">
+    <div>
+      <h1>Model the thumb</h1>
+      <p>Three parts, built in Onshape in the same order as the real Part Studios. The mid and tip are wider versions of the finger. The base is where the thumb gets its angle.</p>
+    </div>
+    <div class="tally"><div><b>3</b>parts</div><div><b>18 × 12 mm</b>cross-section</div><div><b>25°</b>tab angle on the base</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Model it yourself</h3>
+    <ol><li><a href="model.html">The finger</a></li><li><a href="model-thumb.html" aria-current="page">The thumb</a></li><li><a href="model-palm.html">The palm and plates</a></li><li><a href="model-forearm.html">The forearm</a></li></ol>
+    <h3>On this page</h3>
+    <ol><li><a href="#setup">Before you start</a></li><li><a href="#mid">Thumb mid</a></li><li><a href="#tip">Thumb tip</a></li><li><a href="#base">Thumb base</a></li><li><a href="#check">Check your parts</a></li></ol>
+  </div></aside>
+  <div>
+    <section id="setup">
+      <h2>Before you start</h2>
+      <p>The thumb is three parts: a base, a mid and a tip. The mid and tip use the same recipe as the finger, scaled up to an 18 × 12 mm cross-section. The base is different, because it carries two joints that point different ways. Each part has its own Part Studio in the <a href="https://cad.onshape.com/documents/01846624b9cea47c0def8825/w/19642d9b3fb19bd6c92f9745/e/b12947016f13ac444aeb0029">source document</a>.</p>
+      <div class="note">The green on each picture marks where that feature is on the finished part. The step order follows the feature list in each Part Studio.</div>
+    </section>
+    <section id="mid">
+      <h2 class="part-h">Thumb mid <small>Part Studio 6</small></h2>
+      <article class="step" id="mid-1">
+ <div class="no">1</div>
+ <img src="img/t_mid1.jpg" width="1200" height="760" alt="Base, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Base</h3><p>The thumb mid starts like a finger segment, just wider.</p><ul class="do"><li>Make the same three variables as the finger: <b>#pin</b> = 2.3 mm, <b>#tube</b> = 2.8 mm, <b>#band</b> = 2.1 mm</li><li>Sketch a <b>Slot</b> 18 × 12 mm overall, so the ends are 6 mm radius</li><li><b>Extrude</b> 25 mm</li></ul></div></article>
+<article class="step" id="mid-2">
+ <div class="no">2</div>
+ <img src="img/t_mid2.jpg" width="1200" height="760" alt="Tab, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Tab</h3><p>The far end narrows into the tab that the tip hangs on.</p><ul class="do"><li>Sketch a rectangle 5.5 mm wide, centred, on the end face</li><li><b>Extrude</b>, <b>Add</b>, 13 mm. The segment is now 38 mm long</li><li>Round the end of the tab to a 6 mm radius, centred where the top pin hole will go</li></ul><div class="why">The tip's joint gap is 6.5 mm, so a 5.5 mm tab leaves 0.5 mm on each side, the same clearance the fingers use.</div></div></article>
+<article class="step" id="mid-3">
+ <div class="no">3</div>
+ <img src="img/t_mid3.jpg" width="1200" height="760" alt="Pin holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Pin holes</h3><p>One hole through the tab, one through the walls of the joint gap.</p><ul class="do"><li>Both are <b>#pin</b> circles, <b>Remove</b>, <b>Through all</b></li><li>Top Pin Hole: 6 mm down from the end of the tab</li><li>Bottom Pin Hole: 3.5 mm up from the base</li></ul><div class="why">The real document adds the top hole right after the tab and the bottom one after the joint gap. Either order gives the same part. The holes end up 28.5 mm apart.</div></div></article>
+<article class="step" id="mid-4">
+ <div class="no">4</div>
+ <img src="img/t_mid4.jpg" width="1200" height="760" alt="Joint Gap, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Joint Gap</h3><p>The slot that the thumb base's tab sits in.</p><ul class="do"><li>Sketch a rectangle 6.5 mm wide, centred, on the base</li><li><b>Extrude</b>, <b>Remove</b>, 14 mm deep, through both faces</li></ul></div></article>
+<article class="step" id="mid-5">
+ <div class="no">5</div>
+ <img src="img/t_mid5.jpg" width="1200" height="760" alt="Tendon Hole, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Tendon Hole</h3><p>A curved channel from the top of the joint gap out through one face. This view is from underneath.</p><ul class="do"><li>Sketch a <b>#tube</b> circle on two planes, one near the top of the joint gap and one on the outer face</li><li><b>Loft</b> between the two circles with <b>Remove</b></li></ul><div class="why">A loft makes one smooth curve, so the tendon never has to turn a sharp corner inside the part.</div></div></article>
+<article class="step" id="mid-6">
+ <div class="no">6</div>
+ <img src="img/t_mid6.jpg" width="1200" height="760" alt="Recesses, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Recesses</h3><p>A shallow round recess on each outer side, around the bottom pin hole.</p><ul class="do"><li>Sketch a 7.5 mm circle on each outer side face, centred on the bottom pin hole</li><li><b>Extrude</b>, <b>Remove</b>, 1.5 mm</li></ul><div class="why">The thumb is 18 mm wide and the pin is 20 mm long, so without these the pin would sit flush with the sides and you couldn't put fast stops on it. The recesses give the pin ends room to stick out. Because the circle hangs off the base, each one comes out as a U shape open at the bottom.</div></div></article>
+<article class="step" id="mid-7">
+ <div class="no">7</div>
+ <img src="img/t_mid7.jpg" width="1200" height="760" alt="Band Holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Band Holes</h3><p>Two holes for the elastic band, straight through the part.</p><ul class="do"><li>Sketch two <b>#band</b> circles, 4.6 mm apart, centred, 21.5 mm up from the base</li><li><b>Extrude</b>, <b>Remove</b>, <b>Through all</b></li><li>Chamfer the edges of both holes on each face</li></ul></div></article>
+    </section>
+    <section id="tip">
+      <h2 class="part-h">Thumb tip <small>Part Studio 5</small></h2>
+      <article class="step" id="tip-1">
+ <div class="no">1</div>
+ <img src="img/t_tip1.jpg" width="1200" height="760" alt="Base and shape, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Base and shape</h3><p>Same 18 × 12 mm footprint, with a shaped end.</p><ul class="do"><li>Sketch the 18 × 12 mm slot and extrude it</li><li>Shape the end: a long 22 mm radius curve along the back, then 3 mm fillets around the tip</li></ul><div class="why">The tip comes out 31 mm long.</div></div></article>
+<article class="step" id="tip-2">
+ <div class="no">2</div>
+ <img src="img/t_tip2.jpg" width="1200" height="760" alt="Joint Gap and Pin Hole, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Joint Gap and Pin Hole</h3><p>The joint that hangs on the thumb mid's tab.</p><ul class="do"><li>Joint Gap: 6.5 mm wide, 10 mm deep, <b>Remove</b>, through both faces</li><li>Pin Hole: <b>#pin</b>, 3.5 mm up from the base, <b>Through all</b></li></ul></div></article>
+<article class="step" id="tip-3">
+ <div class="no">3</div>
+ <img src="img/t_tip3.jpg" width="1200" height="760" alt="Tendon holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Tendon holes</h3><p>The tendon's curved path through the tip, the same way the finger tip does it. This view is from underneath.</p><ul class="do"><li>Sketch a <b>#tube</b> circle at the top of the joint gap and another where the tendon should leave</li><li><b>Loft</b> between them with <b>Remove</b></li></ul></div></article>
+<article class="step" id="tip-4">
+ <div class="no">4</div>
+ <img src="img/t_tip4.jpg" width="1200" height="760" alt="Recesses, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Recesses</h3><p>The same 7.5 mm, 1.5 mm deep recesses as the mid, around the pin hole on both sides.</p><ul class="do"><li>Sketch a 7.5 mm circle on each outer side, centred on the pin hole</li><li><b>Extrude</b>, <b>Remove</b>, 1.5 mm</li></ul><div class="why">Same reason as on the mid: they leave room for the fast stops on the ends of the pin.</div></div></article>
+<article class="step" id="tip-5">
+ <div class="no">5</div>
+ <img src="img/t_tip5.jpg" width="1200" height="760" alt="Band Hole, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Band Hole</h3><p>Where the elastic band is tied off. This view is from underneath.</p><ul class="do"><li>Sketch a <b>#band</b> circle about 12.5 mm up from the base</li><li><b>Extrude</b>, <b>Remove</b>, <b>Through all</b></li><li>Add a 3.5 mm circle on the same centre and cut it 5 mm deep from one side, so the knot sits below the surface</li></ul></div></article>
+    </section>
+    <section id="base">
+      <h2 class="part-h">Thumb base <small>Part Studio 7</small></h2>
+      <article class="step" id="base-1">
+ <div class="no">1</div>
+ <img src="img/t_base1.jpg" width="1200" height="760" alt="Base, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Base</h3><p>The thumb base is a flat 12 mm block, not a rounded bar.</p><ul class="do"><li>Sketch the side outline, about 36 × 36 mm, with two lugs sticking out on one side</li><li><b>Extrude</b> 12 mm</li></ul></div></article>
+<article class="step" id="base-2">
+ <div class="no">2</div>
+ <img src="img/t_base2.jpg" width="1200" height="760" alt="Joint Gap, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Joint Gap</h3><p>The slot that goes over the palm's thumb lug.</p><ul class="do"><li>Sketch a rectangle 5.5 mm wide between the two lugs</li><li><b>Extrude</b>, <b>Remove</b>, 15 mm deep, through the whole 12 mm</li></ul><div class="why">The palm's thumb lug is 4.5 mm, so this is the same 0.5 mm per side as the fingers.</div></div></article>
+<article class="step" id="base-3">
+ <div class="no">3</div>
+ <img src="img/t_base3.jpg" width="1200" height="760" alt="Pin Hole, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Pin Hole</h3><p>The pin for the palm joint, through both lugs.</p><ul class="do"><li>Sketch a <b>#pin</b> circle on the outer face of one lug, 3.5 mm in from the end</li><li><b>Extrude</b>, <b>Remove</b>, <b>Through all</b></li></ul></div></article>
+<article class="step" id="base-4">
+ <div class="no">4</div>
+ <img src="img/t_base4.jpg" width="1200" height="760" alt="Fillets, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Fillets</h3><p>Round the lug ends and the corners.</p><ul class="do"><li><b>Fillet</b> the edges of the lug ends at 3 mm</li><li>Fillet the top corner at 3 mm too</li></ul></div></article>
+<article class="step" id="base-5">
+ <div class="no">5</div>
+ <img src="img/t_base5.jpg" width="1200" height="760" alt="Band Holes, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Band Holes</h3><p>Two holes for the elastic band, through the 12 mm thickness.</p><ul class="do"><li>Sketch two <b>#band</b> circles, about 9.4 mm apart</li><li><b>Extrude</b>, <b>Remove</b>, <b>Through all</b>, and chamfer both ends</li></ul></div></article>
+<article class="step" id="base-6">
+ <div class="no">6</div>
+ <img src="img/t_base6.jpg" width="1200" height="760" alt="Angled tab, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Angled tab</h3><p>The tab that the thumb mid hangs on, set at an angle. In the real document this is Sketch 2.</p><ul class="do"><li>Sketch a 4.5 mm thick tab on a face set at 25°</li><li><b>Extrude</b>, <b>Add</b>, 13 mm</li><li>Round its end to about 6.6 mm radius</li></ul><div class="why">The tab's pin doesn't line up with the palm pin, so the thumb mid and tip swing on a different axis from the base.<br><br><b>Known issue:</b> the tab is 4.5 mm but the thumb mid's joint gap is 6.5 mm, so it has 1 mm of play on each side instead of 0.5. Making the tab 5.5 mm in Sketch 2 brings it in line with every other joint.</div></div></article>
+<article class="step" id="base-7">
+ <div class="no">7</div>
+ <img src="img/t_base7.jpg" width="1200" height="760" alt="Tab Pin Hole, highlighted in green on the finished part" loading="lazy">
+ <div><h3>Tab Pin Hole</h3><p>The pin hole for the thumb mid, through the angled tab.</p><ul class="do"><li>Sketch a <b>#pin</b> circle centred in the round end of the tab</li><li><b>Extrude</b>, <b>Remove</b>, <b>Through all</b></li><li>The real document finishes with one more cut (Sketch 9) that trims the material around the tab</li></ul></div></article>
+    </section>
+    <section id="check">
+      <h2>Check your parts</h2>
+      <div class="check2">
+        <div><b>10.7 cm³</b>thumb base</div>
+        <div><b>4.0 cm³</b>thumb mid</div>
+        <div><b>4.1 cm³</b>thumb tip</div>
+        <div><b>28.5 mm</b>between the mid's pin holes</div>
+      </div>
+    </section>
+    <div class="next"><a href="model.html">Model the finger<small>Back</small></a><a href="model-palm.html">Model the palm and plates<small>Next</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>
