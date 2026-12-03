@@ -74,7 +74,7 @@
       <p>The battery goes through the fuse and the switch first, so one switch turns the whole hand off. From there it splits: the buck converter feeds the 5 V rail for the electronics, and the servo supply runs through the INA219 on its way to the PCA9685's power terminal, so every milliamp the servo draws gets measured.</p>
       <figure class="dia">
         <svg viewBox="0 0 900 270" role="img" aria-label="Power path: battery to 10 A fuse to switch to buck converter to the 5 V rail, which feeds the Pico, PCA9685 and MyoWare. A second branch from the switch goes through the INA219 into the PCA9685's servo power terminal and on to the servo.">
-          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="light-dark(#c2410c,#fb923c)"/></marker></defs>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
           <rect class="bx" x="10" y="30" width="130" height="64" rx="10"/><text class="t" x="75" y="58" text-anchor="middle">2S LiPo</text><text class="s" x="75" y="78" text-anchor="middle">7.4 V</text>
           <rect class="bx" x="180" y="38" width="100" height="48" rx="10"/><text class="t" x="230" y="67" text-anchor="middle">10 A fuse</text>
           <rect class="bx" x="320" y="38" width="100" height="48" rx="10"/><text class="t" x="370" y="67" text-anchor="middle">Switch</text>
@@ -112,7 +112,7 @@
           <path class="pw" d="M550 290H690"/>
           <text class="lbl i2c" x="620" y="62" text-anchor="middle">I²C0</text><text class="lbl i2c" x="620" y="222" text-anchor="middle">I²C1</text>
         </svg>
-        <div class="key"><span><i style="background:light-dark(#2563eb,#7aa7ff)"></i>I²C</span><span><i style="background:var(--green)"></i>Analog EMG</span><span><i style="background:light-dark(#c2410c,#fb923c)"></i>Power</span></div>
+        <div class="key"><span><i style="border-color:var(--green)"></i>I²C</span><span><i style="border-color:var(--green);border-top-style:dashed"></i>Analog EMG</span><span><i style="border-color:var(--ink)"></i>Power</span></div>
       </figure>
     </section>
 
