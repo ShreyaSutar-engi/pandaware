@@ -2,7 +2,7 @@
 
 All documentation, written guides, and hardware design files in this
 repository — CAD models, STL/STEP files, schematics, wiring diagrams, images,
-and the contents of the `docs/` directory — are licensed under the
+and the contents of the `web/` and `cad/` directories — are licensed under the
 **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 Human-readable summary: <https://creativecommons.org/licenses/by/4.0/>
@@ -35,6 +35,6 @@ licensed separately under the **MIT License** — see [`LICENSE`](LICENSE).
 
 | Content type                                   | License   |
 |-------------------------------------------------|-----------|
-| Documentation (`docs/`)                         | CC BY 4.0 |
+| Documentation and site (`web/`)                  | CC BY 4.0 |
 | CAD models / STL / STEP / schematics             | CC BY 4.0 |
 | Firmware & other source code                     | MIT       |
