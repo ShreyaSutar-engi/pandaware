@@ -16,6 +16,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stamp asset links so browsers fetch new versions
+        run: |
+          V="${GITHUB_SHA::7}"
+          perl -pi -e "s/\\.(css|jpg|png|svg)\"/.\$1?v=$V\"/g" web/*.html
+
       - name: Publish web/ to the gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
