@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare: an open-source prosthetic hand</title>
+<meta name="description" content="An open-source, EMG-controlled prosthetic hand you can build, understand, and model yourself.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>pandaware</h1>
+      <p class="tagline"><b>An open-source, EMG-controlled prosthetic hand.</b> Affordable, understandable, and yours to change. Free to build, learn from, and improve.</p>
+      <div class="ctas"><a href="build.html">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></div>
+      <p class="lic">Designs and docs under CC BY 4.0, firmware under MIT. <a href="https://github.com/ShreyaSutar-engi/pandaware">Star it on GitHub</a></p>
+    </div>
+    <figure>
+      <img src="img/hero.png" width="848" height="1700" alt="Line drawing of the PandaWare hand assembled on its forearm: four tendon-driven fingers, a thumb angled across the palm, and the forearm tray below.">
+      <figcaption>Every part, put together from the CAD files.</figcaption>
+    </figure>
+  </div>
+
+  <div class="strip">
+    <div><b>19</b>printed parts per hand</div>
+    <div><b>5</b>tendons, one per digit</div>
+    <div><b>1</b>finger design, used four times</div>
+    <div><b>PETG</b>at 40% infill</div>
+  </div>
+
+  <div class="mission">
+    <h2>Why this exists</h2>
+    <p>Prosthetic hands are expensive, and the engineering behind them is usually locked away. PandaWare is <b>accessible, open-source assistive technology</b> that anyone can build, inspect and adapt, with a clear enough explanation of why it works that other engineers, makers and amputees can build their own, either by printing this design or by using it as a starting point for something better.</p>
+  </div>
+
+  <div class="ways">
+    <section>
+      <h3>Build it</h3>
+      <p>Every part you print, what it does, and the files to make it.</p>
+      <ul>
+        <li><a href="build.html">Parts and CAD</a></li>
+        <li><span>Printing</span><i>soon</i></li>
+        <li><span>Assembly and tendons</span><i>soon</i></li>
+        <li><span>Electronics and wiring</span><i>soon</i></li>
+        <li><span>Firmware</span><i>soon</i></li>
+      </ul>
+      <a class="go" href="build.html">Start building</a>
+    </section>
+    <section>
+      <h3>Understand it</h3>
+      <p>Why each part is shaped the way it is, with the numbers behind it.</p>
+      <ul>
+        <li><a href="understand.html#joint">The finger joint</a></li>
+        <li><a href="understand.html#tendon">The tendon and the band</a></li>
+        <li><a href="understand.html#thumb">The thumb</a></li>
+        <li><a href="understand.html#forearm">The forearm</a></li>
+        <li><span>How EMG control works</span><i>soon</i></li>
+      </ul>
+      <a class="go" href="understand.html">Learn how it works</a>
+    </section>
+    <section>
+      <h3>Model it yourself</h3>
+      <p>Rebuild every part in Onshape, feature by feature, in the same order as the real files.</p>
+      <ul>
+        <li><a href="model.html">The finger</a><span>9 features</span></li>
+        <li><a href="model-thumb.html">The thumb</a><span>3 parts</span></li>
+        <li><a href="model-palm.html">The palm and plates</a><span>3 parts</span></li>
+        <li><a href="model-forearm.html">The forearm</a><span>6 features</span></li>
+      </ul>
+      <a class="go" href="model.html">Start modeling</a>
+    </section>
+  </div>
+
+  <div class="getfiles">
+    <div>
+      <h2>Get the files</h2>
+      <p>STEP files for editing and STL files for printing are in the repository, and the Onshape documents are public so you can copy them and change anything.</p>
+    </div>
+    <div class="ctas"><a href="https://github.com/ShreyaSutar-engi/pandaware/tree/main/cad">Download CAD</a><a href="build.html#files">Onshape links</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>

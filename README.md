@@ -1,54 +1,43 @@
 # PandaWare
 
-An open-source, EMG-controlled prosthetic hand — built to be affordable,
-understandable, and yours to customize.
+An open-source, EMG-controlled prosthetic hand. Affordable, understandable, and yours to change.
 
-📖 **Docs:** https://ShreyaSutar-engi.github.io/pandaware/
+**Docs:** https://shreyasutar-engi.github.io/pandaware/
 
-## Repository layout
+## What's here
 
 ```
 .
-├── docs/                   # MkDocs site content (Material theme)
-│   ├── index.md            # Custom hero landing page (site home)
-│   ├── stylesheets/extra.css
-│   ├── build-it/           # Build It section
-│   ├── understand-it/      # Understand It section
-│   ├── model-it-yourself/  # Model It Yourself section
-│   └── about/               # About section
-├── mkdocs.yml              # Site config, nav, theme
-├── requirements.txt        # Python deps for building the docs
-├── .github/workflows/deploy.yml  # Auto-deploys docs to GitHub Pages on push to main
-├── LICENSE                 # MIT — firmware / source code
-└── LICENSE-DOCS.md         # CC BY 4.0 — documentation & hardware designs
+├── web/        The docs site (plain HTML and CSS, no build step)
+├── cad/
+│   ├── step/   STEP files for every part, for editing in any CAD program
+│   └── stl/    STL files for printing
+├── .github/workflows/deploy.yml   Publishes web/ to GitHub Pages on every push to main
+├── LICENSE         MIT, for firmware and other code
+└── LICENSE-DOCS.md CC BY 4.0, for docs and hardware designs
 ```
 
-## Local development
+The Onshape source documents are public:
+
+- [Fingers](https://cad.onshape.com/documents/b450171475574582684c4799/w/47c66a47570dffaa651a1c7d/e/b9e216c0da2b00b43451ac80)
+- [Hand, thumb and forearm](https://cad.onshape.com/documents/01846624b9cea47c0def8825/w/19642d9b3fb19bd6c92f9745/e/b12947016f13ac444aeb0029)
+
+## Print settings
+
+PETG, 40% infill, every part printed facing up (fingers base-down). Heat-set inserts go in the five pockets on top of the palm and in the forearm's board mounting holes.
+
+## Editing the site
+
+Open any file in `web/` in a browser, or run a local server:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-mkdocs serve
+cd web
+python -m http.server 8000
 ```
 
-Then open http://127.0.0.1:8000/.
-
-## Deployment
-
-Docs deploy automatically to GitHub Pages via GitHub Actions
-(`.github/workflows/deploy.yml`) on every push to `main`. See the setup
-instructions given alongside this scaffold for one-time repo settings, or
-deploy manually with:
-
-```bash
-mkdocs gh-deploy --force
-```
+Then go to http://localhost:8000. Push to `main` and the site updates on its own.
 
 ## License
 
-- **Documentation & hardware designs** (`docs/`, CAD/STL/STEP files): [CC BY 4.0](LICENSE-DOCS.md) — share and adapt freely, with credit to PandaWare.
-- **Firmware & other source code**: [MIT](LICENSE).
-
-See [License & Attribution](docs/about/license-attribution.md) for full
-details and suggested attribution text.
+- Documentation and hardware designs (`web/`, `cad/`): [CC BY 4.0](LICENSE-DOCS.md). Share and adapt freely, with credit to PandaWare.
+- Firmware and other source code: [MIT](LICENSE).

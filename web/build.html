@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare parts and CAD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html" aria-current="page">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Build it / Parts and CAD</div>
+  <div class="intro">
+    <div>
+      <h1>Every part you print, laid out to scale</h1>
+      <p>PandaWare is a low-cost myoelectric hand. All of its structure is 3D printed, and this page lists each part, what it does, how big it is, and where to get the CAD. Print these first, then move on to assembly.</p>
+    </div>
+    <div class="tally"><div><b id="tUnique"></b>unique parts</div><div><b id="tTotal"></b>prints per hand</div><div><b>1</b>finger design, used 4 times</div></div>
+  </div>
+</div>
+
+<div class="band" aria-label="All PandaWare parts on a print bed">
+  <div class="bed" id="bed"><img src="img/plate.png" width="1660" height="960" alt="Every PandaWare part rendered to scale on a dark print bed: forearm, palm, fastener plates, finger and thumb phalanges, joint pin and fast stop."></div>
+  <div class="bedcap">One of each part, rendered from the STEP files at true relative size on a 10 mm grid.<span class="wide"> Click a label to jump to that part.</span></div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Build it</h3>
+    <ol>
+      <li><a href="#top" aria-current="page">Parts and CAD</a></li>
+      <li><span>Printing<i>soon</i></span></li>
+      <li><span>Hand assembly<i>soon</i></span></li>
+      <li><span>Tendons<i>soon</i></span></li>
+      <li><span>Wiring<i>soon</i></span></li>
+      <li><span>Firmware<i>soon</i></span></li>
+    </ol>
+    <h3>Your print progress</h3>
+    <div class="prog"><span id="progTxt">0 of 0 parts printed</span><div class="meter"><i id="progBar"></i></div></div>
+  </div></aside>
+
+  <div>
+    <section id="files">
+      <h2>Get the CAD</h2>
+      <p>Every part is in the repository as a STEP file for editing and an STL file for printing. The model itself lives in Onshape, free to view and copy. Fingers have their own document. Everything else, from the thumb to the forearm, is in the second one.</p>
+      <div class="files">
+        <a class="file" href="https://github.com/ShreyaSutar-engi/pandaware/tree/main/cad"><b>STEP and STL files</b><span>All 11 parts, ready to print or import into any CAD program. Each part below also has its own download links.</span><br><em>Open on GitHub</em></a>
+        <a class="file" href="https://cad.onshape.com/documents/b450171475574582684c4799/w/47c66a47570dffaa651a1c7d/e/b9e216c0da2b00b43451ac80"><b>Fingers</b><span>FINGER-TIP-001 and FINGER-MID-002. One size for every finger.</span><br><em>Open in Onshape</em></a>
+        <a class="file" href="https://cad.onshape.com/documents/01846624b9cea47c0def8825/w/19642d9b3fb19bd6c92f9745/e/b12947016f13ac444aeb0029"><b>Hand, thumb and forearm</b><span>Palm, fastener plates, thumb, forearm and hardware. The part list below says which Part Studio holds each one.</span><br><em>Open in Onshape</em></a>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>Print settings</h2>
+      <dl class="settings">
+        <div><dt>Material</dt><dd>PETG for every printed part.</dd></div>
+        <div><dt>Infill</dt><dd>40% for every printed part.</dd></div>
+        <div><dt>Orientation</dt><dd>Print each part facing up. Fingers go base-down on the bed, the only stable way to stand them.</dd></div>
+        <div><dt>Heat-set inserts</dt><dd>Press inserts into the five 3.5 mm pockets on top of the palm, where the fastener plates screw down, and into the board mounting holes in the forearm.</dd></div>
+      </dl>
+    </section>
+
+    <section id="parts">
+      <h2>The parts</h2>
+      <p>Grouped the way the hand goes together, from fingertip to forearm. Sizes are the part's bounding box, longest side first, measured from the STEP files. Tick each part as it comes off the printer.</p>
+      <div id="groups"></div>
+    </section>
+
+    <section>
+      <div class="note"><b>Built from your own STEP files.</b> Every render and measurement on this page comes straight from the CAD, so if a part changes in Onshape, re-export it and the page updates with it.</div>
+    </section>
+
+    <div class="next"><span></span><a href="#top">Printing<small>Next in Build it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+
+<script>
+{
+const P=[
+ {g:"Fingers",id:"finger_tip",n:"Finger tip",q:4,d:[24.5,15,12],v:2.34,src:"Fingers doc / FINGER-TIP-001",t:"The last segment of each finger. The flexor tendon ends here, so this is the part that does the pulling when the hand closes."},
+ {g:"Fingers",id:"finger_mid",n:"Finger mid",q:8,d:[40,15,12],v:2.94,src:"Fingers doc / FINGER-MID-002",t:"One part used twice in every finger, as the middle and the base segment. Each end has a pin hole for the joint it rotates around."},
+ {g:"Thumb",id:"thumb_base",n:"Thumb base",q:1,d:[46,36.3,12],v:10.68,src:"Part Studio 7 / Part 1",t:"The root of the thumb. It mounts to the palm and holds the thumb at its working angle."},
+ {g:"Thumb",id:"thumb_mid",n:"Thumb mid",q:1,d:[38,18,12],v:4.03,src:"Part Studio 6 / Part 1",t:"The middle thumb segment, wider than a finger segment to match a real thumb."},
+ {g:"Thumb",id:"thumb_tip",n:"Thumb tip",q:1,d:[31.1,18,12],v:4.05,src:"Part Studio 5 / Part 1",t:"The thumb's last segment, where its tendon ends."},
+ {g:"Thumb",id:"mini_fastener_plate",n:"Mini fastener plate",q:1,d:[16.1,8.1,8],v:0.38,src:"Part Studio 4 / Part 14",t:"A small plate on the thumb that holds the thumb tendon in place. It takes a heat-set insert."},
+ {g:"Hand",id:"palm",n:"Palm",q:1,d:[141,90,20],v:80.81,src:"Part Studio 4 / Part 1",t:"The body of the hand. The four fingers and the thumb all attach here, and the tendons run through it."},
+ {g:"Hand",id:"fastener_plate",n:"Fastener plate",q:1,d:[70.8,44.5,8],v:3.81,src:"Part Studio 4 / Part 13",t:"Sits on top of the palm and controls the finger tendons. It takes heat-set inserts."},
+ {g:"Forearm",id:"forearm",n:"Forearm",q:1,d:[193,115.4,28],v:202.86,src:"Part Studio 4 / Part 2",t:"The base everything mounts to: the hand at one end, then the boards and battery along its length."},
+ {g:"Hardware",id:"jointpin",n:"Joint pin",q:"1 per joint",d:[20,2,2],v:0.06,src:"Part Studio 8 / Part 2",t:"A 2 mm pin that each finger and thumb joint rotates around."},
+ {g:"Hardware",id:"faststop",n:"Fast stop",q:"Per pin",d:[5,5,3],v:0.05,src:"Part Studio 8 / Part 1",t:"A small collar with a 2.2 mm bore that caps the end of a joint pin so it can't slide out of the finger."}
+];
+const L={forearm:[28.6,11.1],fastener_plate:[66.5,7.8],thumb_base:[67.4,22.8],mini_fastener_plate:[80.4,24.3],palm:[32,54.4],finger_mid:[57.7,50.3],finger_tip:[60.9,67.5],thumb_mid:[71.4,45.7],thumb_tip:[75,64.8],jointpin:[84.7,47.3],faststop:[87.2,58.1]};
+const groupNote={Fingers:"4 fingers, 3 segments each",Thumb:"3 segments and a tendon plate",Hand:"Palm and its tendon plate",Forearm:"The mount for everything",Hardware:"Holds the joints together"};
+const RAW="https://github.com/ShreyaSutar-engi/pandaware/raw/main/cad";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d.map(x=>String(x)).join(" × ")+" mm";
+let done={};try{done=JSON.parse(localStorage.getItem("pw-printed")||"{}")}catch(e){}
+const groups=[...new Set(P.map(p=>p.g))];
+document.getElementById("groups").innerHTML=groups.map(g=>`<div class="group"><h3>${esc(g)}<small>${esc(groupNote[g])}</small></h3>`+
+ P.filter(p=>p.g===g).map(p=>`<article class="part${done[p.id]?" done":""}" id="${p.id}">
+  <img src="img/${p.id}.jpg" alt="${esc(p.n)} rendered on the print bed" loading="lazy" width="900" height="640">
+  <div><h4>${esc(p.n)}</h4><p>${esc(p.t)}</p>
+   <div class="spec"><span>Size <b>${fmt(p.d)}</b></span><span>Volume <b>${p.v} cm³</b></span><span>Onshape <b>${esc(p.src)}</b></span><span>Files <b><a href="${RAW}/stl/${p.id}.stl">STL</a> · <a href="${RAW}/step/${p.id}.step">STEP</a></b></span></div>
+   <label class="check"><input type="checkbox" data-id="${p.id}"${done[p.id]?" checked":""}> Printed</label></div>
+  <div class="qty">${typeof p.q==="number"?"× "+p.q:esc(p.q)}</div></article>`).join("")+`</div>`).join("");
+document.getElementById("bed").insertAdjacentHTML("beforeend",P.map(p=>`<a class="tag${["finger_tip","thumb_tip","faststop"].includes(p.id)?" below":""}" href="#${p.id}" style="left:${L[p.id][0]}%;top:${L[p.id][1]}%">${esc(p.n)}</a>`).join(""));
+const nums=P.filter(p=>typeof p.q==="number");
+document.getElementById("tUnique").textContent=P.length;
+document.getElementById("tTotal").textContent=nums.reduce((a,p)=>a+p.q,0);
+const prog=()=>{const n=P.filter(p=>done[p.id]).length;document.getElementById("progTxt").textContent=`${n} of ${P.length} parts printed`;document.getElementById("progBar").style.width=(n/P.length*100)+"%"};
+prog();
+document.getElementById("groups").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;document.getElementById(id).classList.toggle("done",e.target.checked);try{localStorage.setItem("pw-printed",JSON.stringify(done))}catch(err){}prog()});
+}
+</script>
+</body>
+</html>
