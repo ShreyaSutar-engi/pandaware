@@ -1,12 +1,12 @@
 /* VOICE: a calm build manual for a hand anyone can print; plain words, exact numbers.
    IDEA: the page behaves like a print plate you check off, every part laid out to scale.
    PICTURE: the real PandaWare parts rendered from the STEP files on a dark gridded bed.
-   COLOUR and TYPE: panda black and white with one xanadu accent; Archivo (wide) for titles, Atkinson Hyperlegible for reading.
+   COLOUR and TYPE: panda black and white with one salmon accent; Archivo (wide) for titles, Atkinson Hyperlegible for reading.
    LAYOUT: title, full-bleed plate band, files and print settings, then parts grouped the way the hand goes together. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#161819);--ink:light-dark(#1b1d1f,#ecebe6);--muted:light-dark(#5b6065,#a6aaae);
 --line:light-dark(#e4e3de,#2d3034);--soft:light-dark(#f3f2ee,#1f2224);--plate:#26282b;--grid:#34373b;
---green:light-dark(#5f7564,#9cbaa4);--greenbg:light-dark(#ecf0ed,#1d2420);--xanadu:#738678}
+--green:light-dark(#c44f42,#f08c7a);--greenbg:light-dark(#fdefec,#2a1d1a);--xanadu:#ee8570}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 .dia{margin:22px 0 10px;background:var(--soft);border-radius:14px;padding:clamp(12px,3vw,28px)}
 .dia svg{display:block;width:100%;height:auto;max-height:520px}
 .dia figcaption{font-size:14px;color:var(--muted);margin-top:10px}
-.dia .p1{fill:light-dark(#c3cfc6,#5d6f62);stroke:var(--ink)}.dia .p2{fill:light-dark(#a6b6aa,#4a5a4f);stroke:var(--ink)}
+.dia .p1{fill:light-dark(#f7cdc4,#7d4338);stroke:var(--ink)}.dia .p2{fill:light-dark(#efab9d,#5f342c);stroke:var(--ink)}
 .dia .hw{fill:#f7f6f2;stroke:var(--ink)}.dia .ln{stroke:var(--muted);fill:none}.dia text{fill:var(--ink);font-family:"Atkinson Hyperlegible",sans-serif}
 .dia .mut{fill:var(--muted)}
 ol.path{list-style:none;counter-reset:s;padding:0;margin:20px 0;max-width:66ch}
@@ -131,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 footer a{color:inherit}
 @media(max-width:720px){.bar .gh span{display:none}}
 /* ---------- home ---------- */
-.home{--bg:#050505;--ink:#f1f0ec;--muted:#9a9ea3;--line:#222427;--soft:#111214;--green:#9cbaa4}
+.home{--bg:#050505;--ink:#f1f0ec;--muted:#9a9ea3;--line:#222427;--soft:#111214;--green:#f08c7a}
 .home header{border-color:#1a1b1d}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:center;min-height:min(86vh,900px)}
 .hero h1{font-family:"JetBrains Mono",ui-monospace,monospace;font-stretch:100%;font-size:clamp(52px,9vw,112px);letter-spacing:-.05em;font-weight:600;line-height:.95}
