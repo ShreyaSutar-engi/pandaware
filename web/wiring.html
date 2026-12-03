@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html" aria-current="page">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+<div class="wrap" id="top">
+  <div class="crumbs">Build it / Wiring</div>
+  <div class="intro">
+    <div>
+      <h1>Wire up the electronics</h1>
+      <p>How the v1 hand was wired: a Raspberry Pi Pico reads the MyoWare EMG sensor, drives the servo through a PCA9685, and watches servo current through an INA219. Everything runs off one 2S LiPo.</p>
+    </div>
+    <div class="tally"><div><b>7.4 V</b>2S LiPo in</div><div><b>2</b>separate I²C buses</div><div><b>3</b>EMG signals read</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Build it</h3>
+    <ol>
+      <li><a href="build.html">Parts and CAD</a></li>
+      <li><span>Printing<i>soon</i></span></li>
+      <li><span>Hand assembly<i>soon</i></span></li>
+      <li><span>Tendons<i>soon</i></span></li>
+      <li><a href="wiring.html" aria-current="page">Wiring</a></li>
+      <li><span>Firmware<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#power">Power</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#pins">Every connection</a></li>
+      <li><a href="#breadboard">Original breadboard</a></li>
+    </ol>
+  </div></aside>
+  <div>
+    <div class="note">This page documents v1, from the Electrical Layout Plan in the engineering notebook (December 16, 2025) and the ISEF paper. v2 moves the motor into the palm and gives each finger its own motor, so expect this page to change.</div>
+
+    <section id="parts">
+      <h2>Parts</h2>
+      <table class="nums">
+        <thead><tr><th>Part</th><th>What it does</th><th>Qty</th></tr></thead>
+        <tbody>
+          <tr><td>Raspberry Pi Pico (RP2040)</td><td>Reads the EMG, runs the control loop, sends servo commands</td><td class="n">1</td></tr>
+          <tr><td>MyoWare 2.0 muscle sensor</td><td>Picks up forearm muscle signals through foam surface electrodes</td><td class="n">1</td></tr>
+          <tr><td>PCA9685 16-channel PWM driver</td><td>Turns I²C commands from the Pico into servo PWM</td><td class="n">1</td></tr>
+          <tr><td>MG996R servo</td><td>Pulls the tendons</td><td class="n">1+</td></tr>
+          <tr><td>INA219 current sensor</td><td>Measures servo current, so the hand can stop squeezing when it touches something</td><td class="n">1</td></tr>
+          <tr><td>2S 7.4 V LiPo battery and charger</td><td>Power</td><td class="n">1</td></tr>
+          <tr><td>Buck converter</td><td>Steps the battery down to 5 V for the electronics</td><td class="n">1</td></tr>
+          <tr><td>10 A fuse and fuse holder</td><td>Cuts power if something shorts</td><td class="n">1</td></tr>
+          <tr><td>SPST rocker switch</td><td>Main power switch</td><td class="n">1</td></tr>
+          <tr><td>Breadboard, 22 AWG wire, jumpers, heat shrink</td><td>Connections</td><td class="n"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="power">
+      <h2>Power</h2>
+      <p>The battery goes through the fuse and the switch first, so one switch turns the whole hand off. From there it splits: the buck converter feeds the 5 V rail for the electronics, and the servo supply runs through the INA219 on its way to the PCA9685's power terminal, so every milliamp the servo draws gets measured.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 900 270" role="img" aria-label="Power path: battery to 10 A fuse to switch to buck converter to the 5 V rail, which feeds the Pico, PCA9685 and MyoWare. A second branch from the switch goes through the INA219 into the PCA9685's servo power terminal and on to the servo.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="light-dark(#c2410c,#fb923c)"/></marker></defs>
+          <rect class="bx" x="10" y="30" width="130" height="64" rx="10"/><text class="t" x="75" y="58" text-anchor="middle">2S LiPo</text><text class="s" x="75" y="78" text-anchor="middle">7.4 V</text>
+          <rect class="bx" x="180" y="38" width="100" height="48" rx="10"/><text class="t" x="230" y="67" text-anchor="middle">10 A fuse</text>
+          <rect class="bx" x="320" y="38" width="100" height="48" rx="10"/><text class="t" x="370" y="67" text-anchor="middle">Switch</text>
+          <rect class="bx" x="460" y="30" width="150" height="64" rx="10"/><text class="t" x="535" y="58" text-anchor="middle">Buck converter</text><text class="s" x="535" y="78" text-anchor="middle">out 5 V</text>
+          <rect class="bx" x="650" y="18" width="240" height="88" rx="10"/><text class="t" x="770" y="44" text-anchor="middle">5 V rail</text><text class="s" x="770" y="66" text-anchor="middle">Pico VSYS</text><text class="s" x="770" y="84" text-anchor="middle">PCA9685 VCC, MyoWare VIN</text>
+          <path class="pw" d="M140 62H178" marker-end="url(#ah)"/><path class="pw" d="M280 62H318" marker-end="url(#ah)"/><path class="pw" d="M420 62H458" marker-end="url(#ah)"/><path class="pw" d="M610 62H648" marker-end="url(#ah)"/>
+          <path class="pw" d="M370 86V200H458" marker-end="url(#ah)"/>
+          <rect class="bx" x="460" y="170" width="150" height="64" rx="10"/><text class="t" x="535" y="198" text-anchor="middle">INA219</text><text class="s" x="535" y="218" text-anchor="middle">VIN+ in, VIN− out</text>
+          <rect class="bx" x="650" y="170" width="120" height="64" rx="10"/><text class="t" x="710" y="198" text-anchor="middle">PCA9685</text><text class="s" x="710" y="218" text-anchor="middle">V+ terminal</text>
+          <rect class="bx" x="800" y="178" width="90" height="48" rx="10"/><text class="t" x="845" y="207" text-anchor="middle">Servo</text>
+          <path class="pw" d="M610 202H648" marker-end="url(#ah)"/><path class="pw" d="M770 202H798" marker-end="url(#ah)"/>
+          <text class="lbl pw" x="380" y="140">servo supply</text>
+        </svg>
+        <figcaption>Battery − goes to the buck converter's input −. Every ground (Pico, PCA9685, MyoWare, INA219 and the servo) ties to the GND rail.</figcaption>
+      </figure>
+    </section>
+
+    <section id="signals">
+      <h2>Signals</h2>
+      <p>The Pico talks to the PCA9685 and the INA219 on two separate I²C buses. Keeping the current sensor off the servo bus means reading it 50 times a second never makes the servo jitter. The MyoWare gives three analog outputs, and each one goes to its own ADC pin.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 900 360" role="img" aria-label="Signal connections. MyoWare RAW, RECT and ENV go to Pico GP26, GP27 and GP28. Pico GP0 and GP1 go to PCA9685 SDA and SCL on I2C0. Pico GP2 and GP3 go to INA219 SDA and SCL on I2C1, and Pico 3V3 powers the INA219. PCA9685 channel 0 drives the servo.">
+          <rect class="bx" x="10" y="120" width="200" height="120" rx="10"/><text class="t" x="110" y="108" text-anchor="middle">MyoWare 2.0</text>
+          <text class="pin" x="196" y="154" text-anchor="end">RAW</text><text class="pin" x="196" y="184" text-anchor="end">RECT</text><text class="pin" x="196" y="214" text-anchor="end">ENV</text>
+          <rect class="bx" x="350" y="40" width="200" height="290" rx="10"/><text class="t" x="450" y="28" text-anchor="middle">Raspberry Pi Pico</text>
+          <text class="pin" x="364" y="154">GP26 / ADC0</text><text class="pin" x="364" y="184">GP27 / ADC1</text><text class="pin" x="364" y="214">GP28 / ADC2</text>
+          <text class="pin" x="536" y="74" text-anchor="end">GP0</text><text class="pin" x="536" y="104" text-anchor="end">GP1</text>
+          <text class="pin" x="536" y="234" text-anchor="end">GP2</text><text class="pin" x="536" y="264" text-anchor="end">GP3</text><text class="pin" x="536" y="294" text-anchor="end">3V3</text>
+          <rect class="bx" x="690" y="40" width="200" height="110" rx="10"/><text class="t" x="790" y="28" text-anchor="middle">PCA9685</text>
+          <text class="pin" x="704" y="74">SDA</text><text class="pin" x="704" y="104">SCL</text><text class="s" x="704" y="134">CH0 → servo</text>
+          <rect class="bx" x="690" y="200" width="200" height="110" rx="10"/><text class="t" x="790" y="188" text-anchor="middle">INA219</text>
+          <text class="pin" x="704" y="234">SDA</text><text class="pin" x="704" y="264">SCL</text><text class="pin" x="704" y="294">VCC</text>
+          <path class="an" d="M210 150H350M210 180H350M210 210H350"/>
+          <path class="i2c" d="M550 70H690M550 100H690M550 230H690M550 260H690"/>
+          <path class="pw" d="M550 290H690"/>
+          <text class="lbl i2c" x="620" y="62" text-anchor="middle">I²C0</text><text class="lbl i2c" x="620" y="222" text-anchor="middle">I²C1</text>
+        </svg>
+        <div class="key"><span><i style="background:light-dark(#2563eb,#7aa7ff)"></i>I²C</span><span><i style="background:var(--green)"></i>Analog EMG</span><span><i style="background:light-dark(#c2410c,#fb923c)"></i>Power</span></div>
+      </figure>
+    </section>
+
+    <section id="pins">
+      <h2>Every connection</h2>
+      <table class="nums">
+        <thead><tr><th>From</th><th>To</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Battery +</td><td>10 A fuse, then switch</td><td>Protection and on/off for everything</td></tr>
+          <tr><td>Switch</td><td>Buck converter IN+</td><td>Supply for the 5 V rail</td></tr>
+          <tr><td>Switch</td><td>INA219 VIN+</td><td>Servo supply, measured</td></tr>
+          <tr><td>Battery −</td><td>Buck converter IN−</td><td></td></tr>
+          <tr><td>Buck OUT+ / OUT−</td><td>Breadboard + / − rails</td><td>5 V and ground for the electronics</td></tr>
+          <tr><td>+ rail</td><td>Pico VSYS, PCA9685 VCC, MyoWare VIN</td><td></td></tr>
+          <tr><td>− rail</td><td>Pico GND, PCA9685 GND, MyoWare GND</td><td></td></tr>
+          <tr><td>INA219 VIN−</td><td>PCA9685 V+ screw terminal</td><td>Servo power, after the current sensor</td></tr>
+          <tr><td>PCA9685 channel 0</td><td>Servo 1</td><td></td></tr>
+          <tr><td>Pico GP0</td><td>PCA9685 SDA</td><td>I²C0 data</td></tr>
+          <tr><td>Pico GP1</td><td>PCA9685 SCL</td><td>I²C0 clock</td></tr>
+          <tr><td>Pico GP2</td><td>INA219 SDA</td><td>I²C1 data</td></tr>
+          <tr><td>Pico GP3</td><td>INA219 SCL</td><td>I²C1 clock</td></tr>
+          <tr><td>Pico 3V3</td><td>INA219 VCC</td><td>Logic power for the sensor</td></tr>
+          <tr><td>INA219 GND</td><td>Pico GND</td><td></td></tr>
+          <tr><td>MyoWare RAW</td><td>Pico GP26 / ADC0</td><td>Unfiltered EMG</td></tr>
+          <tr><td>MyoWare RECT</td><td>Pico GP27 / ADC1</td><td>Rectified EMG</td></tr>
+          <tr><td>MyoWare ENV</td><td>Pico GP28 / ADC2</td><td>Smoothed envelope, the signal the control loop uses</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="breadboard">
+      <h2>Original breadboard</h2>
+      <figure class="photo">
+        <img src="img/v1_breadboard.jpg" width="1200" height="1140" alt="Breadboard layout of the v1 electronics: Raspberry Pi Pico, MyoWare 2.0 sensor, PCA9685 driver, INA219 current sensor, push button, buck converter, rocker switch, 10 A fuse and LiPo battery." loading="lazy">
+        <figcaption>The v1 layout from the ISEF poster.</figcaption>
+      </figure>
+    </section>
+
+    <div class="next"><a href="build.html">Parts and CAD<small>Back</small></a><a href="understand.html">How the parts are designed<small>Go to Understand it</small></a></div>
+  </div>
+</main>
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>
