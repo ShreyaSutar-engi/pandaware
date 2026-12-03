@@ -139,9 +139,9 @@ footer a{color:inherit}
 .hero p.tagline b{color:var(--ink);font-weight:400}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .ctas a{padding:12px 20px;border-radius:999px;border:1px solid light-dark(#c3d0da,#2c3b47);color:var(--ink);text-decoration:none;font-size:16px}
-.ctas a:first-child{background:var(--green);color:var(--bg);border-color:var(--green)}
+
 .ctas a:hover{border-color:var(--green)}
-.ctas a:first-child:hover{background:var(--ink);border-color:var(--ink)}
+.ctas a:hover{background:var(--green);color:var(--bg)}
 .lic{margin-top:28px;font-size:14px;color:var(--muted)}
 .lic a{color:var(--muted)}
 .hero figure{margin:0;padding-top:28px;position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;max-height:min(86vh,900px);overflow:hidden;
@@ -199,3 +199,9 @@ h1,h2,h3,h4{color:var(--green)}
 .hero figure img{filter:drop-shadow(0 0 4px rgba(120,170,240,.55)) drop-shadow(0 0 16px rgba(80,130,220,.32))}
 :root[data-theme=light] .hero figure img{filter:invert(1) hue-rotate(180deg) drop-shadow(0 0 10px rgba(60,110,200,.25))}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) .hero figure img{filter:invert(1) hue-rotate(180deg) drop-shadow(0 0 10px rgba(60,110,200,.25))}}
+.by{margin-top:6px;font-size:13px;color:var(--muted)}
+/* text links: underlined with a small arrow */
+:is(p,li,td,figcaption,.note,.spec,footer,.do,.why) a:not(aside a),.ways .go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+:is(p,li,td,figcaption,.note,.spec,footer,.do,.why) a:not(aside a)::after,.ways .go::after{content:"\2197";display:inline-block;margin-left:.2em;font-size:.85em;line-height:1;text-decoration:none}
+.ways li a{color:var(--ink)}
+.file em::after{content:"\2197";margin-left:.2em}
