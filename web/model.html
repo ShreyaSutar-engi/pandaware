@@ -22,7 +22,7 @@
   <div class="intro">
     <div>
       <h1>Model the finger in nine features</h1>
-      <p>Build the finger mid segment from scratch in Onshape, in the same order and with the same feature names as the real document. Each step shows the new feature in green. Then turn it into the fingertip.</p>
+      <p>Build the finger mid segment from scratch in Onshape, in the same order and with the same feature names as the real document. Each step shows the new feature in white. Then turn it into the fingertip.</p>
     </div>
     <div class="tally"><div><b>9</b>features</div><div><b>2.94 cm³</b>finished volume</div><div><b>0.02 cm³</b>off the real part</div></div>
   </div>
@@ -106,7 +106,7 @@ const S=[
  {img:"s4_bandgap",h:"Band Gap",p:"Two pockets on one face. This is where the elastic band runs.",
   d:["Sketch on the <b>Front</b> plane","Draw two rectangles 9 mm wide and 7.5 mm long, starting 7 mm from the base, with 2 mm between them","<b>Extrude</b>, <b>Remove</b>, 8 mm deep"],
   w:"The 2 mm strip left between the pockets is a rib. The next step drills the tendon through it."},
- {img:"s5_tendonhole",h:"Tendon Hole",p:"A hole along the finger, through the rib. The green ring is inside the rib, between the pockets.",
+ {img:"s5_tendonhole",h:"Tendon Hole",p:"A hole along the finger, through the rib. The white ring is inside the rib, between the pockets.",
   d:["Sketch on the face of the first pocket where it meets the rib","Draw a circle of diameter <b>#tube</b>","<b>Extrude</b>, <b>Remove</b>, 3 mm, so it goes all the way through the 2 mm rib"],
   w:"Cutting 3 mm into a 2 mm rib makes sure the hole breaks cleanly into the second pocket."},
  {img:"s6_tab",h:"Tab",p:"The far end of the segment narrows into a tab. This is what slides into the next segment's joint gap.",
@@ -125,7 +125,7 @@ const S=[
 
 document.getElementById("stepList").innerHTML=S.map((s,i)=>`<article class="step" id="step-${i+1}">
  <div class="no">${i+1}</div>
- <img src="img/${s.img}.jpg" width="1200" height="760" alt="Step ${i+1}: ${s.h.toLowerCase()}, new feature shown in green" loading="${i<2?'eager':'lazy'}">
+ <img src="img/${s.img}.jpg" width="1200" height="760" alt="Step ${i+1}: ${s.h.toLowerCase()}, new feature shown in white" loading="${i<2?'eager':'lazy'}">
  <div><h3>${s.h}</h3><p>${s.p}</p><ul class="do">${s.d.map(x=>`<li>${x}</li>`).join("")}</ul><div class="why">${s.w}</div></div></article>`).join("");
 }
 </script>

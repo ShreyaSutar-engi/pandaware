@@ -89,8 +89,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 .dia{margin:22px 0 10px;background:var(--soft);border-radius:14px;padding:clamp(12px,3vw,28px)}
 .dia svg{display:block;width:100%;height:auto;max-height:520px}
 .dia figcaption{font-size:14px;color:var(--muted);margin-top:10px}
-.dia .p1{fill:light-dark(#ecebe5,#3a3d41);stroke:var(--ink)}.dia .p2{fill:light-dark(#d8d5cb,#2c2f33);stroke:var(--ink)}
-.dia .hw{fill:var(--green);stroke:var(--ink)}.dia .ln{stroke:var(--muted);fill:none}.dia text{fill:var(--ink);font-family:"Atkinson Hyperlegible",sans-serif}
+.dia .p1{fill:light-dark(#c3cfc6,#5d6f62);stroke:var(--ink)}.dia .p2{fill:light-dark(#a6b6aa,#4a5a4f);stroke:var(--ink)}
+.dia .hw{fill:#f7f6f2;stroke:var(--ink)}.dia .ln{stroke:var(--muted);fill:none}.dia text{fill:var(--ink);font-family:"Atkinson Hyperlegible",sans-serif}
 .dia .mut{fill:var(--muted)}
 ol.path{list-style:none;counter-reset:s;padding:0;margin:20px 0;max-width:66ch}
 ol.path li{counter-increment:s;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--line);margin-left:15px}
@@ -187,3 +187,4 @@ footer a{color:inherit}
 .key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .photo{margin:22px 0 10px}.photo img{width:100%;max-width:620px;height:auto;border-radius:12px;display:block}
 .photo figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+h1,h2,h3,h4{color:var(--green)}
