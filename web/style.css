@@ -50,6 +50,7 @@ aside li span i{font-style:normal;font-size:12px;margin-left:6px;padding:1px 6px
 .meter{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--xanadu);transition:width .3s}
 section{margin-bottom:56px}
+.note+section{margin-top:40px}
 section>p{max-width:66ch}
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
 .file{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s}
