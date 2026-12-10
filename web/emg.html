@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare: how EMG control works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script>(function(){var t;try{t=localStorage.getItem("pw-theme")}catch(e){}if(t)document.documentElement.dataset.theme=t;document.addEventListener("click",function(e){var b=e.target.closest(".theme");if(!b)return;var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("pw-theme",n)}catch(e){}})})();</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html" aria-current="page">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Understand it / How EMG control works</div>
+  <div class="intro">
+    <div>
+      <h1>From a muscle twitch to a closing hand</h1>
+      <p>PandaWare reads the electrical signal from a forearm muscle and turns how hard you squeeze into how far the hand closes. This page follows that signal from the skin to the servo, using the pipeline and numbers from the v1 study.</p>
+    </div>
+    <div class="tally"><div><b>1000 Hz</b>EMG sampling</div><div><b>6</b>pipeline stages</div><div><b>50 Hz</b>motor updates</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Understand it</h3>
+    <ol>
+      <li><a href="understand.html">How the parts are designed</a></li>
+      <li><a href="emg.html" aria-current="page">How EMG control works</a></li>
+      <li><span>Fixed vs adaptive torque<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#signal">What EMG is</a></li>
+      <li><a href="#sensor">Where the sensor goes</a></li>
+      <li><a href="#pipeline">The six-stage pipeline</a></li>
+      <li><a href="#calibrate">Calibrating to each person</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#motion">From signal to motion</a></li>
+    </ol>
+  </div></aside>
+
+  <div>
+    <section id="signal">
+      <h2>What EMG is</h2>
+      <p>Every time a muscle contracts, the nerve fires groups of muscle fibers called motor units, and each firing makes a tiny electrical pulse. Electrodes on the skin pick up the sum of those pulses. That is surface electromyography, or EMG.</p>
+      <p>Two things make it useful for a prosthetic. The signal shows up even when a hand is missing, because the forearm muscles that used to move the fingers are still there and still fire. And it gets bigger the harder you squeeze, so it carries how much you want to grip, not just whether you want to.</p>
+      <div class="facts">
+        <div><b>20–500 Hz</b>range of muscle fiber firing</div>
+        <div><b>1000 Hz</b>sampling rate, over twice the top frequency</div>
+        <div><b>1</b>EMG channel in v1</div>
+      </div>
+    </section>
+
+    <section id="sensor">
+      <h2>Where the sensor goes</h2>
+      <p>v1 uses one MyoWare 2.0 muscle sensor with snap-on foam electrodes, placed over the flexor digitorum superficialis. That is the muscle on the palm side of the forearm that curls the fingers, and it is the one you feel tighten when you make a fist.</p>
+      <ol class="path">
+        <li><b>Clean the skin</b>Wipe the spot with 70% isopropyl alcohol first. Skin oil and dead skin raise the electrode's resistance and add noise.</li>
+        <li><b>Find the muscle belly</b>Make a fist and feel for the thickest, firmest part of the inner forearm, a few finger-widths below the elbow crease.</li>
+        <li><b>Place the two electrodes along the muscle</b>The pair runs along the length of the muscle fibers, 20 mm apart, following the SENIAM surface EMG guidelines.</li>
+        <li><b>Check the signal before trusting it</b>Watch the envelope while you relax and squeeze. It should sit low and steady at rest and rise clearly with effort.</li>
+      </ol>
+    </section>
+
+    <section id="pipeline">
+      <h2>The six-stage pipeline</h2>
+      <p>The firmware runs in MicroPython on the Raspberry Pi Pico. The signal goes through six steps, each one doing a single job.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 900 260" role="img" aria-label="Pipeline: muscle, then MyoWare hardware envelope, then ADC sampling at 1000 Hz, then 50-sample averaging, then normalization, then power scaling, then a 50 Hz motor update to the servo.">
+          <g font-size="13">
+            <rect class="bx" x="6" y="30" width="130" height="78" rx="10"/><text class="t" x="71" y="62" text-anchor="middle">Hardware</text><text class="t" x="71" y="80" text-anchor="middle">envelope</text><text class="s" x="71" y="98" text-anchor="middle">on the MyoWare</text>
+            <rect class="bx" x="158" y="30" width="130" height="78" rx="10"/><text class="t" x="223" y="62" text-anchor="middle">ADC</text><text class="t" x="223" y="80" text-anchor="middle">sampling</text><text class="s" x="223" y="98" text-anchor="middle">1000 Hz, 12-bit</text>
+            <rect class="bx" x="310" y="30" width="130" height="78" rx="10"/><text class="t" x="375" y="62" text-anchor="middle">Averaging</text><text class="s" x="375" y="84" text-anchor="middle">50 samples</text><text class="s" x="375" y="100" text-anchor="middle">per loop</text>
+            <rect class="bx" x="462" y="30" width="130" height="78" rx="10"/><text class="t" x="527" y="62" text-anchor="middle">Normalize</text><text class="s" x="527" y="84" text-anchor="middle">to this user's</text><text class="s" x="527" y="100" text-anchor="middle">rest and max</text>
+            <rect class="bx" x="614" y="30" width="130" height="78" rx="10"/><text class="t" x="679" y="62" text-anchor="middle">Power</text><text class="t" x="679" y="80" text-anchor="middle">scaling</text><text class="s" x="679" y="98" text-anchor="middle">raised to 0.8</text>
+            <rect class="bx" x="766" y="30" width="128" height="78" rx="10"/><text class="t" x="830" y="62" text-anchor="middle">Motor</text><text class="t" x="830" y="80" text-anchor="middle">update cap</text><text class="s" x="830" y="98" text-anchor="middle">50 Hz</text>
+            <path class="pw" d="M136 69 H158 M288 69 H310 M440 69 H462 M592 69 H614 M744 69 H766"/>
+            <text class="lbl" x="6" y="18">1</text><text class="lbl" x="158" y="18">2</text><text class="lbl" x="310" y="18">3</text><text class="lbl" x="462" y="18">4</text><text class="lbl" x="614" y="18">5</text><text class="lbl" x="766" y="18">6</text>
+            <text class="s" x="6" y="140">Raw muscle signal</text><path class="an" d="M6 195 l8 -14 l6 30 l7 -40 l6 46 l7 -32 l6 20 l7 -10 l6 4 l8 -2"/>
+            <text class="s" x="300" y="140">Smooth envelope</text><path class="i2c" d="M300 205 C330 205 340 165 370 165 S420 201 450 203"/>
+            <text class="s" x="620" y="140">0 to 1 command</text><path class="i2c" d="M620 205 L650 205 L690 170 L740 170 L780 205 L810 205"/>
+            <text class="s" x="6" y="250">Every stage after the sensor runs on the Pico. The motor only moves on stage 6.</text>
+          </g>
+        </svg>
+        <figcaption>The six stages from the v1 firmware. Stage 1 happens in the sensor's own circuit; stages 2 to 6 run on the Pico.</figcaption>
+      </figure>
+      <dl class="settings">
+        <div><dt>1. Hardware envelope</dt><dd>The MyoWare 2.0 rectifies the raw signal (flips the negative half up) and smooths it with a small RC filter on the board. It sends out a clean envelope instead of the jagged raw wave, which saves the Pico from doing that work.</dd></div>
+        <div><dt>2. ADC sampling</dt><dd>The Pico reads the envelope on GP26 at 1000 Hz with its 12-bit ADC. Muscle signals reach up to about 500 Hz, and sampling at twice that rate (the Nyquist rule) keeps fast firing from being misread as slow changes.</dd></div>
+        <div><dt>3. Averaging</dt><dd>Each control loop averages 50 readings. Random noise cancels out, and the baseline stays steady from loop to loop.</dd></div>
+        <div><dt>4. Normalization</dt><dd>The reading is rescaled to this person's own range: S<sub>norm</sub> = (S − S<sub>rest</sub>) / (S<sub>max</sub> − S<sub>rest</sub>). Fully relaxed becomes 0 and their hardest squeeze becomes 1. This step is called Neuro-Adaptive Normalization, and it is explained below.</dd></div>
+        <div><dt>5. Power scaling</dt><dd>The normalized value is raised to the 0.8 power. A light 0.2 effort becomes 0.27, so gentle contractions still move the hand instead of getting lost near zero. Strong efforts barely change.</dd></div>
+        <div><dt>6. Motor update cap</dt><dd>The servo command updates at most 50 times a second, even though the signal is read 1000 times a second. Anything faster than that, like a small tremor, gets smoothed out, so the hand moves fluidly instead of twitching.</dd></div>
+      </dl>
+    </section>
+
+    <section id="calibrate">
+      <h2>Calibrating to each person</h2>
+      <p>EMG strength varies a lot between people. Skin, body fat, muscle size and electrode placement all change how strong the signal is, and someone with muscle loss or a child may produce only a fraction of a typical signal. A single fixed voltage threshold works for some users and never fires for others.</p>
+      <p>So before using the hand, each person runs a short calibration. They relax completely so the firmware can record S<sub>rest</sub>, their resting noise floor, then squeeze as hard as they can to record S<sub>max</sub>, their maximum voluntary contraction. Stage 4 uses those two numbers to map their range onto the same 0 to 1 scale as everyone else's.</p>
+      <div class="note">In the v1 study, every participant whose strongest squeeze never reached the old fixed 0.3 V threshold got full-range control after calibration. Normalization removed signal-to-action failure for all three participants.</div>
+    </section>
+
+    <section id="try">
+      <h2>Try it</h2>
+      <p>Set how strong a user's signal is, then how hard they squeeze. The fixed threshold and the calibrated pipeline respond very differently to the same muscle.</p>
+      <figure class="dia" id="sim">
+        <div class="ctl">
+          <label><span>Strongest squeeze (S<sub>max</sub>) <output id="oMax"></output></span><input id="iMax" type="range" min="0.15" max="1.5" step="0.01" value="0.9"></label>
+          <label><span>Effort right now <output id="oEff"></output></span><input id="iEff" type="range" min="0" max="100" step="1" value="40"></label>
+        </div>
+        <svg viewBox="0 0 640 230" role="img" aria-label="Servo angle under the fixed threshold and under the calibrated pipeline for the chosen signal strength and effort.">
+          <text class="t" x="0" y="20">Fixed 0.3 V threshold</text><text class="s" x="0" y="40" id="tFix"></text>
+          <rect x="0" y="52" width="600" height="22" rx="6" fill="var(--line)"/><rect id="bFix" x="0" y="52" width="0" height="22" rx="6" fill="var(--muted)"/>
+          <text class="t" x="0" y="122">Calibrated pipeline</text><text class="s" x="0" y="142" id="tAd"></text>
+          <rect x="0" y="154" width="600" height="22" rx="6" fill="var(--line)"/><rect id="bAd" x="0" y="154" width="0" height="22" rx="6" fill="var(--green)"/>
+          <text class="s" x="0" y="214">Bars show servo angle, 0° open to 180° fully closed. Resting signal is taken as 0.05 V.</text>
+        </svg>
+        <figcaption>An illustration of the v1 control laws, not a recording. The fixed mode drives the servo to 180° whenever the envelope crosses 0.3 V; the calibrated pipeline maps the power-scaled 0 to 1 value onto 0° to 180°.</figcaption>
+      </figure>
+    </section>
+
+    <section id="motion">
+      <h2>From signal to motion</h2>
+      <p>In the old fixed mode, the hand had two positions: open and fully closed at full torque. A gentle squeeze and a hard one did exactly the same thing, which is why it crushed paper cups. In the v1 trials, fixed mode only ever used two servo angles.</p>
+      <p>With the calibrated pipeline, the 0 to 1 value sets the servo angle directly, so a light squeeze closes the hand a little and a hard squeeze closes it fully. The same trials recorded 79 different servo angles. On top of that, the Pico watches motor current through the INA219, and when current jumps past 450 mA, which means the fingers have hit something, it freezes the motor where it is. That contact sensing is what kept the paper cup intact in every trial, and it gets its own page next.</p>
+      <div class="facts">
+        <div><b>2 vs 79</b>servo angles used, fixed vs calibrated</div>
+        <div><b>40% → 100%</b>paper cups kept intact</div>
+        <div><b>450 mA</b>current that means contact</div>
+      </div>
+    </section>
+
+    <div class="next"><a href="understand.html">How the parts are designed<small>Back</small></a><a href="wiring.html">See the wiring<small>Go to Build it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+<script>
+{
+const R=0.05,$=id=>document.getElementById(id);
+function upd(){
+ const mx=+$("iMax").value,e=+$("iEff").value/100,S=R+e*(mx-R);
+ $("oMax").textContent=mx.toFixed(2)+" V";$("oEff").textContent=Math.round(e*100)+"%";
+ const fix=S>0.3?180:0, n=Math.max(0,Math.min(1,(S-R)/(mx-R))), ad=Math.round(180*Math.pow(n,0.8));
+ $("bFix").setAttribute("width",fix/180*600);$("bAd").setAttribute("width",ad/180*600);
+ $("tFix").textContent=`Signal ${S.toFixed(2)} V → ${fix}°`+(mx<=0.3?" (this user can never reach the threshold)":fix?" (full torque)":" (below threshold, nothing happens)");
+ $("tAd").textContent=`Normalized ${n.toFixed(2)} → scaled ${Math.pow(n,0.8).toFixed(2)} → ${ad}°`;
+}
+["iMax","iEff"].forEach(i=>$(i).addEventListener("input",upd));upd();
+}
+</script>
+</body>
+</html>
