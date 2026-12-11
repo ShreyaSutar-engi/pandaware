@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How PandaWare's parts work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg?v=3c57960">
+<link rel="stylesheet" href="style.css?v=3c57960">
+<script>(function(){var t;try{t=localStorage.getItem("pw-theme")}catch(e){}if(t)document.documentElement.dataset.theme=t;document.addEventListener("click",function(e){var b=e.target.closest(".theme");if(!b)return;var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("pw-theme",n)}catch(e){}})})();</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html">Build it</a><a href="understand.html" aria-current="page">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Understand it / How the parts are designed</div>
+  <div class="intro">
+    <div>
+      <h1>Two printed parts make every finger</h1>
+      <p>Each finger is a chain of the same few shapes: a mid segment used twice, a tip, and a pin at every joint. This page explains why the parts are shaped the way they are, using the exact numbers from the CAD.</p>
+    </div>
+    <div class="tally"><div><b>3</b>joints per finger</div><div><b>0.3 mm</b>pin clearance</div><div><b>24°</b>finger spread</div></div>
+  </div>
+</div>
+
+<div class="band" aria-label="One finger, exploded">
+  <div class="bed"><img src="img/finger_exploded.png?v=3c57960" width="1940" height="610" alt="One PandaWare finger pulled apart: two identical mid segments and a tip, with green joint pins and fast stops between them."></div>
+  <div class="bedcap">One finger, pulled apart: two identical mid segments, a tip, and the joint hardware in white. Rendered from the STEP files.</div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Understand it</h3>
+    <ol>
+      <li><a href="understand.html" aria-current="page">How the parts are designed</a></li>
+      <li><a href="emg.html">How EMG control works</a></li>
+      <li><span>Fixed vs adaptive torque<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#segments">The finger segments</a></li>
+      <li><a href="#joint">The joint</a></li>
+      <li><a href="#tendon">The tendon and the band</a></li>
+      <li><a href="#fan">The finger spread</a></li>
+      <li><a href="#thumb">The thumb</a></li>
+      <li><a href="#forearm">The forearm</a></li>
+      <li><a href="#plates">Plates and inserts</a></li>
+      <li><a href="#numbers">Design numbers</a></li>
+    </ol>
+  </div></aside>
+
+  <div>
+    <section id="segments">
+      <h2>The finger segments</h2>
+      <p>Every segment has the same cross-section: a 15 × 12 mm rounded slot shape, with 6 mm radius sides. Because the middle and base segments of a finger are identical, one part design covers eight of the twelve finger segments. A broken segment can be swapped for any spare, and a fix to the design fixes every finger at once.</p>
+      <div class="facts">
+        <div><b>15 × 12 mm</b>finger cross-section</div>
+        <div><b>30.5 mm</b>pin-to-pin on a mid</div>
+        <div><b>40 mm</b>mid segment length</div>
+        <div><b>24.5 mm</b>tip length</div>
+      </div>
+    </section>
+
+    <section id="joint">
+      <h2>The joint: a tab in a slot, held by a pin</h2>
+      <p>The far end of each segment narrows into a rounded tab. The near end of the next segment has a slot, the joint gap, that the tab slides into, and a 2 mm pin runs straight through both. The section below cuts through the middle of a joint, looking down at it.</p>
+      <figure class="dia">
+        <svg viewBox="-31 -22 62 44" role="img" aria-labelledby="jt">
+          <title id="jt">Section through a finger joint: the tab of one segment sits in the slot of the next, with a pin across both and a fast stop on each end</title>
+          <rect class="p1" x="-7.5" y="-20" width="15" height="13" stroke-width=".15"/>
+          <rect class="p1" x="-2.25" y="-7.2" width="4.5" height="13.2" stroke-width=".15"/>
+          <path class="p2" d="M-7.5 -3.5 H-2.7 V8 H2.7 V-3.5 H7.5 V20 H-7.5 Z" stroke-width=".15"/>
+          <rect class="hw" x="-10" y="-1" width="20" height="2" stroke-width=".12"/>
+          <rect class="hw" x="-12.5" y="-2.5" width="3" height="5" rx=".4" stroke-width=".12"/>
+          <rect class="hw" x="9.5" y="-2.5" width="3" height="5" rx=".4" stroke-width=".12"/>
+          <g class="ln" stroke-width=".12">
+            <path d="M-7.5 -14 H-13.2"/><path d="M2.25 -5.2 H13.2"/><path d="M-8.6 .4 L-13.2 6"/>
+            <path d="M12.5 0 H14"/><path d="M2.7 7 H13.2"/><path d="M-7.5 14 H-13.2"/>
+          </g>
+          <g font-size="1.7">
+            <text x="-13.7" y="-13.4" text-anchor="end">segment closer</text><text x="-13.7" y="-11.4" text-anchor="end">to the palm</text>
+            <text x="13.7" y="-4.6">its tab</text>
+            <text x="-13.7" y="6.6" text-anchor="end">joint pin</text>
+            <text x="14.4" y=".6">fast stop</text>
+            <text x="13.7" y="7.6">joint gap</text>
+            <text x="-13.7" y="14.6" text-anchor="end">next segment</text>
+          </g>
+        </svg>
+        <figcaption>Section through the pin, drawn to scale from the CAD. The tab is 4.5 mm, the joint gap 5.5 mm, the pin 2 × 20 mm and each fast stop 5 × 3 mm.</figcaption>
+      </figure>
+      <p>Three numbers make the joint work. The pin is 2.0 mm and the holes in the finger parts are 2.3 mm, so the joint turns freely even though printed holes usually come out a little small. The tab is 4.5 mm in a 5.5 mm joint gap, leaving 0.5 mm on each side so the segments don't rub. And the joint gap is 11.5 mm deep while the tab's round end reaches only 9.5 mm in, so the tab can swing without hitting the bottom.</p>
+      <p>Since the pin turns freely in the finger, something has to keep it from sliding out. That's the fast stop: a 3 mm thick collar, 5 mm across with a 2.2 mm bore, that caps the end of the pin. The pin is 20 mm long across a 15 mm finger, so 2.5 mm sticks out each side for a fast stop to sit on. Where a finger meets the palm, the palm's pin hole is tighter, at 2.15 mm.</p>
+    </section>
+
+    <section id="tendon">
+      <h2>The tendon and the band</h2>
+      <p>Two lines run through every finger, and they work against each other. The tendon pulls the finger closed and runs back through the palm to its motor. The elastic band pulls the finger back open when the tendon lets go. The CAD names every one of these features, and sizes them from three variables, so the hole sizes can be tuned for a printer in one place.</p>
+      <div class="facts">
+        <div><b>#pin = 2.3 mm</b>every finger pin hole</div>
+        <div><b>#tube = 2.8 mm</b>every tendon hole</div>
+        <div><b>#band = 2.1 mm</b>every band hole</div>
+      </div>
+      <h3>The tendon</h3>
+      <ol class="path">
+        <li><b>Through the tip</b>The Back Tendon Hole and Front Tendon Hole are joined by a loft, which makes one smooth, curved 2.8 mm channel through the tip instead of two straight holes meeting at a corner.</li>
+        <li><b>Through each mid segment</b>The Tendon Hole is a 2.8 mm hole through the 2 mm rib between the two pockets. It keeps the tendon centred along the finger as it bends.</li>
+        <li><b>Into the palm</b>2.3 mm channels run back through the palm along each finger's direction.</li>
+        <li><b>Under the fastener plate</b>The plate on top of the palm has a 3 mm hole for each tendon, which lines them up before they head to the forearm.</li>
+      </ol>
+      <h3>The band</h3>
+      <ol class="path">
+        <li><b>Tied off in the tip</b>The tip's Band Hole is 2.1 mm, straight through, with a 3.5 mm counterbore 5 mm deep on one side so the knot sits below the surface.</li>
+        <li><b>Through each mid segment</b>The Band Gap is the pair of 9 × 7.5 mm pockets, 8 mm deep, that give the band room to move. Two 2.1 mm Band Holes, 4 mm apart, come in from the solid face into the second pocket so the band can loop through and stay put.</li>
+      </ol>
+    </section>
+
+    <section id="fan">
+      <h2>The finger spread</h2>
+      <p>The fingers don't point straight ahead. Each knuckle on the palm is turned so the fingers fan out like a real hand, which gives the closed hand a natural curl around an object instead of four parallel bars.</p>
+      <figure class="dia">
+        <svg viewBox="-24 -16 128 114" role="img" aria-labelledby="ft">
+          <title id="ft">The four finger axes leaving the palm at 15, 8.5, 0 and 9 degrees from straight ahead</title>
+          <rect x="-2" y="58" width="92" height="38" rx="6" class="p2" stroke-width=".3" opacity=".7"/>
+          <g id="fanG"></g>
+        </svg>
+        <figcaption>Knuckle positions and finger directions measured from the palm's pin holes. Finger lines drawn at full length, about 82 mm.</figcaption>
+      </figure>
+    </section>
+
+    <section id="thumb">
+      <h2>The thumb</h2>
+      <p>The thumb mid and tip are the finger recipe made wider: 18 × 12 mm instead of 15 × 12 mm. The joint keeps the same 0.5 mm per side, with a 5.5 mm tab in a 6.5 mm joint gap. Both also have a 7.5 mm recess, 1.5 mm deep, on each outer side around the bottom pin hole. At 18 mm wide, the thumb is almost as wide as the 20 mm pin is long, so without the recesses the pin would end up flush with the sides and there would be nowhere to put the fast stops. The recesses cut back the sides around the pin so its ends stick out far enough to take a fast stop.</p>
+      <p>The thumb base is the part that makes it a thumb. It is a flat 12 mm block with two joints. One is a 5.5 mm joint gap that goes over a 4.5 mm lug in a notch on the side of the palm. The other is a 4.5 mm tab set at an angle, which the thumb mid hangs on. The two pin holes don't point the same way, about 32° apart, so the rest of the thumb swings on a different axis from the base.</p>
+      <div class="facts">
+        <div><b>18 × 12 mm</b>thumb cross-section</div>
+        <div><b>28.5 mm</b>pin-to-pin on the thumb mid</div>
+        <div><b>31 mm</b>thumb tip length</div>
+        <div><b>≈32°</b>between the base's two pins</div>
+      </div>
+    </section>
+
+    <section id="forearm">
+      <h2>The forearm</h2>
+      <p>The forearm is a tray 193 mm long, with an 8 mm floor and 20 mm walls on both long sides and the far end. The wrist end is open, and the palm's wrist end sits on the floor there. Three 4 mm holes in the floor line up under a 7 mm slot in the palm, which is how the two parts meet. The rest of the floor is for the electronics: two sets of holes take heat-set inserts so the boards can be screwed down, and two rows of small slots are for zip ties that hold the battery.</p>
+    </section>
+
+    <section id="plates">
+      <h2>Plates and inserts</h2>
+      <p>The fastener plate is a 3 mm plate with a 5 mm boss for each finger, and it screws down onto the top of the palm. Its four 2.5 mm screw holes sit directly over four 3.5 mm pockets, 5 mm deep, in the palm. Those pockets hold the heat-set inserts, so the screws bite into brass instead of plastic and the plate can come off and go back on without wearing the threads. The mini fastener plate does the same job on the thumb side, with one screw hole and one 3 mm tendon hole.</p>
+    </section>
+
+    <section id="numbers">
+      <h2>Design numbers</h2>
+      <table class="nums stack">
+        <thead><tr><th>Feature</th><th>Where</th><th style="text-align:right">Size</th></tr></thead>
+        <tbody id="numRows"></tbody>
+      </table>
+    </section>
+
+    <div class="next"><a href="build.html">Parts and CAD<small>Back to Build it</small></a><a href="emg.html">How EMG control works<small>Next in Understand it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const N=[["Joint pin","Every joint","2.0 × 20 mm"],["Pin hole","Finger segments","2.3 mm"],["Pin hole","Palm knuckles","2.15 mm"],["Fast stop","Pin ends","5 × 3 mm, 2.2 mm bore"],
+["Cross-section","All finger segments","15 × 12 mm"],["Joint gap width","Segment base","5.5 mm"],["Joint gap depth","Mid / tip","11.5 / 10 mm"],["Tab thickness","Mid far end","4.5 mm"],
+["Pin spacing","Mid segment","30.5 mm"],["Tendon hole (#tube)","Tip, mid","2.8 mm"],["Band gap","Mid","2 × 9 × 7.5 mm, 8 mm deep"],["Band hole (#band)","Tip, mid","2.1 mm"],["Band counterbore","Tip","3.5 mm, 5 mm deep"],
+["Tendon channel","Palm","2.3 mm"],["Tendon channel","Fastener plates","3.0 mm"],["Screw hole","Fastener plates","2.5 mm"],["Insert pocket","Palm top","3.5 mm, 5 mm deep"],["Cross-section","Thumb mid, tip","18 × 12 mm"],["Joint gap / tab","Thumb","6.5 / 5.5 mm"],["Recess","Thumb mid, tip","7.5 mm, 1.5 mm deep"],["Thumb lug","Palm","4.5 mm"],["Floor / walls","Forearm","8 / 20 mm"]];
+document.getElementById("numRows").innerHTML=N.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join("");
+// knuckles (x, y) in mm and finger angle from straight, measured from the palm's pin holes
+const K=[[9.6,70.5,-15],[33.2,89.4,-8.5],[55.3,100,0],[79.4,89.1,8.9]];
+const L=82, top=-4;
+document.getElementById("fanG").innerHTML=K.map(([x,y,a])=>{
+  const X=x, Y=96-(y-60)*0.62, r=a*Math.PI/180, ex=X+Math.sin(r)*L*0.95, ey=Y-Math.cos(r)*L*0.95;
+  return `<line x1="${X}" y1="${Y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <line x1="${X}" y1="${Y}" x2="${X}" y2="${(Y-L*0.95).toFixed(1)}" stroke="var(--muted)" stroke-width=".3" stroke-dasharray="1.2 1.2"/>
+  <circle cx="${X}" cy="${Y}" r="2.6" fill="var(--green)" stroke="var(--ink)" stroke-width=".3"/>
+  <text x="${(ex+(a<0?-1.5:a>0?1.5:0)).toFixed(1)}" y="${(ey-2.5).toFixed(1)}" text-anchor="${a<0?'end':a>0?'start':'middle'}" font-size="4.2" font-weight="700">${a===0?'0°':Math.abs(a)+'°'}</text>`}).join("");
+}
+</script>
+</body>
+</html>

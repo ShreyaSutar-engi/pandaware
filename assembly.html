@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare hand assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg?v=3c57960">
+<link rel="stylesheet" href="style.css?v=3c57960">
+<script>(function(){var t;try{t=localStorage.getItem("pw-theme")}catch(e){}if(t)document.documentElement.dataset.theme=t;document.addEventListener("click",function(e){var b=e.target.closest(".theme");if(!b)return;var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("pw-theme",n)}catch(e){}})})();</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html" aria-current="page">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Build it / Hand assembly</div>
+  <div class="intro">
+    <div>
+      <h1>Pin the hand together</h1>
+      <p>Join every finger and thumb segment to the next one, and to the palm, with a joint pin and two fast stops. This page covers the printed joints only. Heat-set inserts, the fastener plates, tendons, elastic bands and the electronics come later.</p>
+    </div>
+    <div class="tally"><div><b>15</b>joints</div><div><b>15</b>joint pins</div><div><b>30</b>fast stops</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Build it</h3>
+    <ol>
+      <li><a href="build.html">Parts and CAD</a></li>
+      <li><a href="printing.html">Printing</a></li>
+      <li><a href="assembly.html" aria-current="page">Hand assembly</a></li>
+      <li><span>Tendons<i>soon</i></span></li>
+      <li><a href="wiring.html">Wiring</a></li>
+      <li><span>Firmware<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#need">What you need</a></li>
+      <li><a href="#finger">One finger</a></li>
+      <li><a href="#palm">Onto the palm</a></li>
+      <li><a href="#thumb">The thumb</a></li>
+      <li><a href="#check">Check it</a></li>
+    </ol>
+  </div></aside>
+  <div>
+    <div class="note">Before you start, clean up the pin holes the way the <a href="printing.html#after">Printing</a> page says. Every joint goes together the same way, so once the first one works the rest are repeats.</div>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <div class="duo">
+        <div>
+          <p>Each finger takes one tip, two finger mids, three joint pins and six fast stops. The second mid is the base segment, so the same part is used twice.</p>
+          <ul class="do">
+            <li>4 finger tips and 8 finger mids</li>
+            <li>The thumb base, thumb mid and thumb tip</li>
+            <li>The palm</li>
+            <li>15 joint pins and 30 fast stops</li>
+            <li>Super glue, for the fast stops only</li>
+          </ul>
+        </div>
+        <img src="img/as_kit.jpg?v=3c57960" width="1200" height="760" alt="The parts for one finger: a fingertip, two finger mids, three joint pins and six fast stops." loading="lazy">
+      </div>
+    </section>
+
+    <section id="finger">
+      <h2>One finger</h2>
+      <article class="step" id="step-1">
+        <div class="no">1</div>
+        <img src="img/as_tip.jpg?v=3c57960" width="1200" height="760" alt="A fingertip, in white, sliding onto the tab of a finger mid, with a joint pin lined up with the hole." loading="lazy">
+        <div><h3>Tip onto a mid</h3><p>The tip's joint gap goes over the round tab on the end of a finger mid.</p><ul class="do"><li>Slide the tip over the tab and hold the two pieces straight</li><li>Line up the pin holes</li><li>Push a joint pin through until about the same length sticks out on each side</li></ul><div class="why">The joint should swing freely with the pin in. If it binds, take the pin back out and fix the hole before going on.</div></div>
+      </article>
+      <article class="step" id="step-2">
+        <div class="no">2</div>
+        <img src="img/as_stops.jpg?v=3c57960" width="1200" height="760" alt="Two fast stops, in white, lined up with the two ends of the joint pin." loading="lazy">
+        <div><h3>Fast stops</h3><p>The fast stops keep the pin from sliding out.</p><ul class="do"><li>Put a small dab of glue inside the hole of a fast stop</li><li>Press it onto one end of the pin</li><li>Do the same on the other side</li></ul><div class="why">Use a small dab. Glue that runs onto the finger can lock the joint, so wipe off any extra before it sets.</div></div>
+      </article>
+      <article class="step" id="step-3">
+        <div class="no">3</div>
+        <img src="img/as_base.jpg?v=3c57960" width="1200" height="760" alt="The tip and mid from steps 1 and 2 sliding onto a second finger mid, shown in white, with a pin lined up." loading="lazy">
+        <div><h3>Add the base</h3><p>Repeat steps 1 and 2 with a second finger mid. This one becomes the base segment.</p><ul class="do"><li>Slide the joint gap of the mid you already pinned over the tab of the new mid</li><li>Pin it, then glue a fast stop onto each end</li></ul></div>
+      </article>
+    </section>
+
+    <section id="palm">
+      <h2>Onto the palm</h2>
+      <article class="step" id="step-4">
+        <div class="no">4</div>
+        <img src="img/as_palm.jpg?v=3c57960" width="1200" height="760" alt="A finished finger, in white, lined up with one of the knuckle lugs on the palm, and a pin lined up with the lug's hole." loading="lazy">
+        <div><h3>Finger onto a knuckle lug</h3><p>Repeat steps 1 and 2 one more time, with the palm.</p><ul class="do"><li>Slide the base segment's joint gap over one of the four knuckle lugs</li><li>Pin it, then glue a fast stop onto each end</li></ul><div class="why">All four fingers use the same parts, so any finger can go on any lug.</div></div>
+      </article>
+      <article class="step" id="step-5">
+        <div class="no">5</div>
+        <img src="img/as_four.jpg?v=3c57960" width="1200" height="760" alt="The palm with all four fingers attached. The three fingers added in this step are white." loading="lazy">
+        <div><h3>The other three fingers</h3><p>Build three more fingers with steps 1 to 3 and pin each one to its lug with step 4.</p></div>
+      </article>
+    </section>
+
+    <section id="thumb">
+      <h2>The thumb</h2>
+      <article class="step" id="step-6">
+        <div class="no">6</div>
+        <img src="img/as_thumb.jpg?v=3c57960" width="1200" height="760" alt="The thumb base, thumb mid and thumb tip, in white, lined up with the thumb lug in the palm's notch, each with its own pin." loading="lazy">
+        <div><h3>Same for the thumb</h3><p>The thumb goes together the same way, with three joints.</p><ul class="do"><li>The thumb base's joint gap goes over the thumb lug in the notch on the side of the palm</li><li>The thumb mid's joint gap goes over the angled tab on the thumb base</li><li>The thumb tip's joint gap goes over the tab on the thumb mid</li><li>Pin each joint and glue a fast stop onto each end of every pin</li></ul></div>
+      </article>
+    </section>
+
+    <section id="check">
+      <h2>Check it</h2>
+      <div class="duo">
+        <div>
+          <p>That is every printed joint. Before moving on, bend each finger and the thumb through its full range by hand. Every joint should swing on its own without catching, and no pin should slide.</p>
+          <div class="check2">
+            <div><b>15</b>joints that swing freely</div>
+            <div><b>30</b>fast stops glued on</div>
+          </div>
+        </div>
+        <img src="img/as_done.jpg?v=3c57960" width="1200" height="760" alt="The assembled hand: palm, four fingers and the thumb, all pinned." loading="lazy">
+      </div>
+    </section>
+
+    <div class="next"><a href="printing.html">Printing<small>Back</small></a><a href="wiring.html">Wiring<small>Next in Build it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>

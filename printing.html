@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg?v=3c57960">
+<link rel="stylesheet" href="style.css?v=3c57960">
+<script>(function(){var t;try{t=localStorage.getItem("pw-theme")}catch(e){}if(t)document.documentElement.dataset.theme=t;document.addEventListener("click",function(e){var b=e.target.closest(".theme");if(!b)return;var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("pw-theme",n)}catch(e){}})})();</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html" aria-current="page">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="crumbs">Build it / Printing</div>
+  <div class="intro">
+    <div>
+      <h1>Print the hand so it holds up</h1>
+      <p>Recommended settings and orientation for every PandaWare part. The goal is strong joints that survive tendon pull, pin holes that fit, and as little support as possible.</p>
+    </div>
+    <div class="tally"><div><b>3</b>print plates</div><div><b>~300 g</b>PETG per hand</div><div><b>0</b>supports on most parts</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Build it</h3>
+    <ol>
+      <li><a href="build.html">Parts and CAD</a></li>
+      <li><a href="printing.html" aria-current="page">Printing</a></li>
+      <li><a href="assembly.html">Hand assembly</a></li>
+      <li><span>Tendons<i>soon</i></span></li>
+      <li><a href="wiring.html">Wiring</a></li>
+      <li><span>Firmware<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#settings">Slicer settings</a></li>
+      <li><a href="#orientation">Orientation by part</a></li>
+      <li><a href="#plates">Plates</a></li>
+      <li><a href="#after">After printing</a></li>
+    </ol>
+  </div></aside>
+  <div>
+    <div class="note">These are recommended settings for a 0.4 mm nozzle printer, worked out from the part geometry. They are a starting point, not the only way: if your printer already prints PETG well, keep what works and change one thing at a time.</div>
+
+    <section id="settings">
+      <h2>Slicer settings</h2>
+      <p>One profile covers the whole hand. The fingers and thumb get a finer layer height because their joints and pin holes are small.</p>
+      <dl class="settings">
+        <div><dt>Material</dt><dd>PETG. It is tougher than PLA and doesn't crack under repeated tendon pull. Dry the spool first if it has been sitting out, since wet PETG strings and prints weak.</dd></div>
+        <div><dt>Nozzle and layer height</dt><dd>0.4 mm nozzle. 0.2 mm layers for the palm, forearm and plates, 0.16 mm for finger and thumb segments.</dd></div>
+        <div><dt>Walls</dt><dd>4 walls. Most of a small part's strength comes from its walls, and 4 makes the joint tabs and pin holes nearly solid.</dd></div>
+        <div><dt>Infill</dt><dd>40% gyroid. Strong in every direction without the weight of a solid part.</dd></div>
+        <div><dt>Top and bottom</dt><dd>5 layers each.</dd></div>
+        <div><dt>Temperature</dt><dd>Nozzle 235 to 245 °C, bed 75 to 80 °C. Start in the middle of your filament's range.</dd></div>
+        <div><dt>Cooling</dt><dd>Part fan 30 to 50%. Too much cooling weakens PETG's layer bonds.</dd></div>
+        <div><dt>Speed</dt><dd>Slow the outer walls to about 40 mm/s. Small parts print cleaner and the holes come out rounder.</dd></div>
+        <div><dt>Seam</dt><dd>Aligned, placed on the back of each part, away from joint tabs and pin holes.</dd></div>
+        <div><dt>Bed adhesion</dt><dd>A 4 mm brim on anything printed standing up. Use glue stick or a textured sheet on smooth PEI, since PETG can bond too hard and pull chunks out of it.</dd></div>
+      </dl>
+    </section>
+
+    <section id="orientation">
+      <h2>Orientation by part</h2>
+      <p>Layer lines are where a print is weakest. Wherever a part gets pulled or bent, the layers should run along that load, not across it. For a finger, that means printing it lying down, so the layers run the length of the finger and the joint tabs don't snap off along a layer line.</p>
+      <table class="nums">
+        <thead><tr><th>Part</th><th>How to place it</th><th>Supports</th></tr></thead>
+        <tbody>
+          <tr><td>Finger mid ×8</td><td>Lying down on its largest flat face, so the layers run along the finger. Use your slicer's "lay on face" tool.</td><td>Only if the slicer flags the joint tabs</td></tr>
+          <tr><td>Finger tip ×4</td><td>Standing on its base. It is short enough to print upright without wobbling. Add a brim.</td><td>None</td></tr>
+          <tr><td>Thumb base</td><td>On its large flat side. That face is almost the whole footprint of the part.</td><td>None</td></tr>
+          <tr><td>Thumb mid</td><td>Lying down on a flat side, same reason as the finger mids.</td><td>Only if flagged</td></tr>
+          <tr><td>Thumb tip</td><td>Standing on its base, with a brim.</td><td>None</td></tr>
+          <tr><td>Palm</td><td>Flat back down on the bed, face up.</td><td>Tree supports, only under the overhangs the slicer flags</td></tr>
+          <tr><td>Forearm</td><td>Flat bottom down.</td><td>None</td></tr>
+          <tr><td>Fastener plate, mini fastener plate</td><td>Flat side down.</td><td>None</td></tr>
+          <tr><td>Joint pin</td><td>Lying flat, never standing. A 2 mm pin printed upright snaps along its layers. A 2 mm steel rod cut to 20 mm is stronger still.</td><td>None</td></tr>
+          <tr><td>Fast stop</td><td>Flat side down. Print a few extra, since they are tiny and easy to lose.</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="plates">
+      <h2>Plates</h2>
+      <p>The whole hand fits on three plates on a 220 mm bed.</p>
+      <dl class="settings">
+        <div><dt>Plate 1</dt><dd>Forearm. At 193 mm long it takes the bed on its own.</dd></div>
+        <div><dt>Plate 2</dt><dd>Palm, thumb base, fastener plate and mini fastener plate. All 0.2 mm layers.</dd></div>
+        <div><dt>Plate 3</dt><dd>All 8 finger mids, 4 finger tips, thumb mid and thumb tip, plus joint pins and fast stops. All 0.16 mm layers. If one part fails on a full plate, the rest still finish.</dd></div>
+      </dl>
+      <p>Total material is about 340 cm³ of solid volume across all parts. With 40% infill that comes to roughly 300 g of PETG, under a third of a 1 kg spool. Treat that as an estimate and check your slicer.</p>
+    </section>
+
+    <section id="after">
+      <h2>After printing</h2>
+      <dl class="settings">
+        <div><dt>Pin holes</dt><dd>Printed holes come out slightly small. Run a 2 mm drill bit through each joint hole by hand so the pin turns freely. The fast stops have a 2.2 mm bore and should press on snugly.</dd></div>
+        <div><dt>Joints</dt><dd>Fit each pair of segments together before assembly. If a joint binds, sand the faces of the tabs lightly instead of opening up the pin hole.</dd></div>
+        <div><dt>Tendon channels</dt><dd>Push a piece of tendon line through every channel to clear stringing before you assemble anything.</dd></div>
+        <div><dt>Heat-set inserts</dt><dd>Press them into the palm and forearm pockets with a soldering iron at about 220 °C, straight down and slow. Let them cool before loading them.</dd></div>
+        <div><dt>Brims and supports</dt><dd>Trim brims flush with a flush cutter, then check that no leftover support is hiding in a pin hole or tendon channel.</dd></div>
+      </dl>
+    </section>
+
+    <div class="next"><a href="build.html">Parts and CAD<small>Back</small></a><a href="assembly.html">Hand assembly<small>Next in Build it</small></a></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>

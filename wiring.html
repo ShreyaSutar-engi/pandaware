@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaWare wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg?v=3c57960">
+<link rel="stylesheet" href="style.css?v=3c57960">
+<script>(function(){var t;try{t=localStorage.getItem("pw-theme")}catch(e){}if(t)document.documentElement.dataset.theme=t;document.addEventListener("click",function(e){var b=e.target.closest(".theme");if(!b)return;var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("pw-theme",n)}catch(e){}})})();</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand wm" href="index.html" aria-label="PandaWare home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="currentColor" opacity=".12"/><circle cx="7" cy="7" r="5" fill="currentColor"/><circle cx="25" cy="7" r="5" fill="currentColor"/><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="11.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="20.5" cy="16" rx="3" ry="3.8" fill="currentColor"/><circle cx="16" cy="22" r="1.6" fill="currentColor"/></svg>pandaware</a>
+  <nav class="tiers" aria-label="Documentation sections"><a href="build.html" aria-current="page">Build it</a><a href="understand.html">Understand it</a><a href="model.html">Model it yourself</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="gh" href="https://github.com/ShreyaSutar-engi/pandaware"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+<div class="wrap" id="top">
+  <div class="crumbs">Build it / Wiring</div>
+  <div class="intro">
+    <div>
+      <h1>Wire up the electronics</h1>
+      <p>How the v1 hand was wired: a Raspberry Pi Pico reads the MyoWare EMG sensor, drives the servo through a PCA9685, and watches servo current through an INA219. Everything runs off one 2S LiPo.</p>
+    </div>
+    <div class="tally"><div><b>7.4 V</b>2S LiPo in</div><div><b>2</b>separate I²C buses</div><div><b>3</b>EMG signals read</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <aside><div class="side">
+    <h3>Build it</h3>
+    <ol>
+      <li><a href="build.html">Parts and CAD</a></li>
+      <li><a href="printing.html">Printing</a></li>
+      <li><a href="assembly.html">Hand assembly</a></li>
+      <li><span>Tendons<i>soon</i></span></li>
+      <li><a href="wiring.html" aria-current="page">Wiring</a></li>
+      <li><span>Firmware<i>soon</i></span></li>
+    </ol>
+    <h3>On this page</h3>
+    <ol>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#power">Power</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#pins">Every connection</a></li>
+      <li><a href="#breadboard">The whole layout</a></li>
+    </ol>
+  </div></aside>
+  <div>
+    <div class="note">This page documents v1, from the Electrical Layout Plan in the engineering notebook (December 16, 2025) and the ISEF paper. v2 moves the motor into the palm and gives each finger its own motor, so expect this page to change.</div>
+
+    <section id="parts">
+      <h2>Parts</h2>
+      <table class="nums">
+        <thead><tr><th>Part</th><th>What it does</th><th>Qty</th></tr></thead>
+        <tbody>
+          <tr><td>Raspberry Pi Pico (RP2040)</td><td>Reads the EMG, runs the control loop, sends servo commands</td><td class="n">1</td></tr>
+          <tr><td>MyoWare 2.0 muscle sensor</td><td>Picks up forearm muscle signals through foam surface electrodes</td><td class="n">1</td></tr>
+          <tr><td>PCA9685 16-channel PWM driver</td><td>Turns I²C commands from the Pico into servo PWM</td><td class="n">1</td></tr>
+          <tr><td>MG996R servo</td><td>Pulls the tendons</td><td class="n">1</td></tr>
+          <tr><td>INA219 current sensor</td><td>Measures servo current, so the hand can stop squeezing when it touches something</td><td class="n">1</td></tr>
+          <tr><td>2S 7.4 V LiPo battery and charger</td><td>Power</td><td class="n">1</td></tr>
+          <tr><td>Buck converter</td><td>Steps the battery down to 5 V for the electronics</td><td class="n">1</td></tr>
+          <tr><td>10 A fuse and fuse holder</td><td>Cuts power if something shorts</td><td class="n">1</td></tr>
+          <tr><td>SPST rocker switch</td><td>Main power switch</td><td class="n">1</td></tr>
+          <tr><td>Breadboard, 22 AWG wire, jumpers, heat shrink</td><td>Connections</td><td class="n"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="power">
+      <h2>Power</h2>
+      <p>The battery goes through the fuse and the switch first, so one switch turns the whole hand off. From there it splits: the buck converter feeds the 5 V rail for the electronics, and the servo supply runs through the INA219 on its way to the PCA9685's power terminal, so every milliamp the servo draws gets measured.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 900 270" role="img" aria-label="Power path: battery to 10 A fuse to switch to buck converter to the 5 V rail, which feeds the Pico, PCA9685 and MyoWare. A second branch from the switch goes through the INA219 into the PCA9685's servo power terminal and on to the servo.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+          <rect class="bx" x="10" y="30" width="130" height="64" rx="10"/><text class="t" x="75" y="58" text-anchor="middle">2S LiPo</text><text class="s" x="75" y="78" text-anchor="middle">7.4 V</text>
+          <rect class="bx" x="180" y="38" width="100" height="48" rx="10"/><text class="t" x="230" y="67" text-anchor="middle">10 A fuse</text>
+          <rect class="bx" x="320" y="38" width="100" height="48" rx="10"/><text class="t" x="370" y="67" text-anchor="middle">Switch</text>
+          <rect class="bx" x="460" y="30" width="150" height="64" rx="10"/><text class="t" x="535" y="58" text-anchor="middle">Buck converter</text><text class="s" x="535" y="78" text-anchor="middle">out 5 V</text>
+          <rect class="bx" x="650" y="18" width="240" height="88" rx="10"/><text class="t" x="770" y="44" text-anchor="middle">5 V rail</text><text class="s" x="770" y="66" text-anchor="middle">Pico VSYS</text><text class="s" x="770" y="84" text-anchor="middle">PCA9685 VCC, MyoWare VIN</text>
+          <path class="pw" d="M140 62H178" marker-end="url(#ah)"/><path class="pw" d="M280 62H318" marker-end="url(#ah)"/><path class="pw" d="M420 62H458" marker-end="url(#ah)"/><path class="pw" d="M610 62H648" marker-end="url(#ah)"/>
+          <path class="pw" d="M370 86V200H458" marker-end="url(#ah)"/>
+          <rect class="bx" x="460" y="170" width="150" height="64" rx="10"/><text class="t" x="535" y="198" text-anchor="middle">INA219</text><text class="s" x="535" y="218" text-anchor="middle">VIN+ in, VIN− out</text>
+          <rect class="bx" x="650" y="170" width="120" height="64" rx="10"/><text class="t" x="710" y="198" text-anchor="middle">PCA9685</text><text class="s" x="710" y="218" text-anchor="middle">V+ terminal</text>
+          <rect class="bx" x="800" y="178" width="90" height="48" rx="10"/><text class="t" x="845" y="207" text-anchor="middle">Servo</text>
+          <path class="pw" d="M610 202H648" marker-end="url(#ah)"/><path class="pw" d="M770 202H798" marker-end="url(#ah)"/>
+          <text class="lbl pw" x="380" y="140">servo supply</text>
+        </svg>
+        <figcaption>Battery − goes to the buck converter's input −. Every ground (Pico, PCA9685, MyoWare, INA219 and the servo) ties to the GND rail.</figcaption>
+      </figure>
+    </section>
+
+    <section id="signals">
+      <h2>Signals</h2>
+      <p>The Pico talks to the PCA9685 and the INA219 on two separate I²C buses. Keeping the current sensor off the servo bus means reading it 50 times a second never makes the servo jitter. The MyoWare gives three analog outputs, and each one goes to its own ADC pin.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 900 360" role="img" aria-label="Signal connections. MyoWare RAW, RECT and ENV go to Pico GP26, GP27 and GP28. Pico GP0 and GP1 go to PCA9685 SDA and SCL on I2C0. Pico GP2 and GP3 go to INA219 SDA and SCL on I2C1, and Pico 3V3 powers the INA219. PCA9685 channel 0 drives the servo.">
+          <rect class="bx" x="10" y="120" width="200" height="120" rx="10"/><text class="t" x="110" y="108" text-anchor="middle">MyoWare 2.0</text>
+          <text class="pin" x="196" y="154" text-anchor="end">RAW</text><text class="pin" x="196" y="184" text-anchor="end">RECT</text><text class="pin" x="196" y="214" text-anchor="end">ENV</text>
+          <rect class="bx" x="350" y="40" width="200" height="290" rx="10"/><text class="t" x="450" y="28" text-anchor="middle">Raspberry Pi Pico</text>
+          <text class="pin" x="364" y="154">GP26 / ADC0</text><text class="pin" x="364" y="184">GP27 / ADC1</text><text class="pin" x="364" y="214">GP28 / ADC2</text>
+          <text class="pin" x="536" y="74" text-anchor="end">GP0</text><text class="pin" x="536" y="104" text-anchor="end">GP1</text>
+          <text class="pin" x="536" y="234" text-anchor="end">GP2</text><text class="pin" x="536" y="264" text-anchor="end">GP3</text><text class="pin" x="536" y="294" text-anchor="end">3V3</text>
+          <rect class="bx" x="690" y="40" width="200" height="110" rx="10"/><text class="t" x="790" y="28" text-anchor="middle">PCA9685</text>
+          <text class="pin" x="704" y="74">SDA</text><text class="pin" x="704" y="104">SCL</text><text class="s" x="704" y="134">CH0 → servo</text>
+          <rect class="bx" x="690" y="200" width="200" height="110" rx="10"/><text class="t" x="790" y="188" text-anchor="middle">INA219</text>
+          <text class="pin" x="704" y="234">SDA</text><text class="pin" x="704" y="264">SCL</text><text class="pin" x="704" y="294">VCC</text>
+          <path class="an" d="M210 150H350M210 180H350M210 210H350"/>
+          <path class="i2c" d="M550 70H690M550 100H690M550 230H690M550 260H690"/>
+          <path class="pw" d="M550 290H690"/>
+          <text class="lbl i2c" x="620" y="62" text-anchor="middle">I²C0</text><text class="lbl i2c" x="620" y="222" text-anchor="middle">I²C1</text>
+        </svg>
+        <div class="key"><span><i style="border-color:var(--green)"></i>I²C</span><span><i style="border-color:var(--green);border-top-style:dashed"></i>Analog EMG</span><span><i style="border-color:var(--ink)"></i>Power</span></div>
+      </figure>
+    </section>
+
+    <section id="pins">
+      <h2>Every connection</h2>
+      <table class="nums">
+        <thead><tr><th>From</th><th>To</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Battery +</td><td>10 A fuse, then switch</td><td>Protection and on/off for everything</td></tr>
+          <tr><td>Switch</td><td>Buck converter IN+</td><td>Supply for the 5 V rail</td></tr>
+          <tr><td>Switch</td><td>INA219 VIN+</td><td>Servo supply, measured</td></tr>
+          <tr><td>Battery −</td><td>Buck converter IN−</td><td></td></tr>
+          <tr><td>Buck OUT+ / OUT−</td><td>Breadboard + / − rails</td><td>5 V and ground for the electronics</td></tr>
+          <tr><td>+ rail</td><td>Pico VSYS, PCA9685 VCC, MyoWare VIN</td><td></td></tr>
+          <tr><td>− rail</td><td>Pico GND, PCA9685 GND, MyoWare GND</td><td></td></tr>
+          <tr><td>INA219 VIN−</td><td>PCA9685 V+ screw terminal</td><td>Servo power, after the current sensor</td></tr>
+          <tr><td>PCA9685 channel 0</td><td>Servo 1</td><td></td></tr>
+          <tr><td>Pico GP0</td><td>PCA9685 SDA</td><td>I²C0 data</td></tr>
+          <tr><td>Pico GP1</td><td>PCA9685 SCL</td><td>I²C0 clock</td></tr>
+          <tr><td>Pico GP2</td><td>INA219 SDA</td><td>I²C1 data</td></tr>
+          <tr><td>Pico GP3</td><td>INA219 SCL</td><td>I²C1 clock</td></tr>
+          <tr><td>Pico 3V3</td><td>INA219 VCC</td><td>Logic power for the sensor</td></tr>
+          <tr><td>INA219 GND</td><td>Pico GND</td><td></td></tr>
+          <tr><td>MyoWare RAW</td><td>Pico GP26 / ADC0</td><td>Unfiltered EMG</td></tr>
+          <tr><td>MyoWare RECT</td><td>Pico GP27 / ADC1</td><td>Rectified EMG</td></tr>
+          <tr><td>MyoWare ENV</td><td>Pico GP28 / ADC2</td><td>Smoothed envelope, the signal the control loop uses</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="breadboard">
+      <h2>The whole layout</h2>
+      <p>Every board and wire from the v1 build in one picture. Flags marked 5V go to the buck converter's 5 V output, and the ground symbols all connect to the same ground.</p>
+      <figure class="boardfig">
+        <svg class="board" viewBox="0 70 1000 570" role="img" aria-label="Drawing of the v1 electronics: a Raspberry Pi Pico in the middle, the MyoWare sensor wired to GP26, GP27 and GP28, the PCA9685 on GP0 and GP1 driving one MG996R servo, the INA219 on GP2 and GP3 sitting in the servo supply, and the LiPo battery feeding a fuse, a switch and a buck converter."><rect class="bd" x="200" y="300" width="360" height="90" rx="8"/><rect class="bd2" x="186" y="331" width="18" height="28" rx="3"/><circle class="pn" cx="209" cy="309" r="3.6"/><circle class="pn" cx="209" cy="381" r="3.6"/><circle class="pn" cx="227" cy="309" r="3.6"/><circle class="pn" cx="227" cy="381" r="3.6"/><circle class="pn" cx="245" cy="309" r="3.6"/><circle class="pn" cx="245" cy="381" r="3.6"/><circle class="pn" cx="263" cy="309" r="3.6"/><circle class="pn" cx="263" cy="381" r="3.6"/><circle class="pn" cx="281" cy="309" r="3.6"/><circle class="pn" cx="281" cy="381" r="3.6"/><circle class="pn" cx="299" cy="309" r="3.6"/><circle class="pn" cx="299" cy="381" r="3.6"/><circle class="pn" cx="317" cy="309" r="3.6"/><circle class="pn" cx="317" cy="381" r="3.6"/><circle class="pn" cx="335" cy="309" r="3.6"/><circle class="pn" cx="335" cy="381" r="3.6"/><circle class="pn" cx="353" cy="309" r="3.6"/><circle class="pn" cx="353" cy="381" r="3.6"/><circle class="pn" cx="371" cy="309" r="3.6"/><circle class="pn" cx="371" cy="381" r="3.6"/><circle class="pn" cx="389" cy="309" r="3.6"/><circle class="pn" cx="389" cy="381" r="3.6"/><circle class="pn" cx="407" cy="309" r="3.6"/><circle class="pn" cx="407" cy="381" r="3.6"/><circle class="pn" cx="425" cy="309" r="3.6"/><circle class="pn" cx="425" cy="381" r="3.6"/><circle class="pn" cx="443" cy="309" r="3.6"/><circle class="pn" cx="443" cy="381" r="3.6"/><circle class="pn" cx="461" cy="309" r="3.6"/><circle class="pn" cx="461" cy="381" r="3.6"/><circle class="pn" cx="479" cy="309" r="3.6"/><circle class="pn" cx="479" cy="381" r="3.6"/><circle class="pn" cx="497" cy="309" r="3.6"/><circle class="pn" cx="497" cy="381" r="3.6"/><circle class="pn" cx="515" cy="309" r="3.6"/><circle class="pn" cx="515" cy="381" r="3.6"/><circle class="pn" cx="533" cy="309" r="3.6"/><circle class="pn" cx="533" cy="381" r="3.6"/><circle class="pn" cx="551" cy="309" r="3.6"/><circle class="pn" cx="551" cy="381" r="3.6"/><text class="nm" x="420.0" y="352" text-anchor="middle">Raspberry Pi Pico</text><text class="pl" x="227" y="328" text-anchor="middle" transform="rotate(-90 227 328)" dy="4">VSYS</text><text class="pl" x="245" y="328" text-anchor="middle" transform="rotate(-90 245 328)" dy="4">GND</text><text class="pl" x="281" y="328" text-anchor="middle" transform="rotate(-90 281 328)" dy="4">3V3</text><text class="pl" x="317" y="328" text-anchor="middle" transform="rotate(-90 317 328)" dy="4">GP28</text><text class="pl" x="335" y="328" text-anchor="middle" transform="rotate(-90 335 328)" dy="4">GND</text><text class="pl" x="353" y="328" text-anchor="middle" transform="rotate(-90 353 328)" dy="4">GP27</text><text class="pl" x="371" y="328" text-anchor="middle" transform="rotate(-90 371 328)" dy="4">GP26</text><text class="pl" x="209" y="362" text-anchor="middle" transform="rotate(-90 209 362)" dy="4">GP0</text><text class="pl" x="227" y="362" text-anchor="middle" transform="rotate(-90 227 362)" dy="4">GP1</text><text class="pl" x="263" y="362" text-anchor="middle" transform="rotate(-90 263 362)" dy="4">GP2</text><text class="pl" x="281" y="362" text-anchor="middle" transform="rotate(-90 281 362)" dy="4">GP3</text><path class="bd" d="M40 110 L190 110 L115 250 Z" stroke-linejoin="round"/><circle class="bd2" cx="70" cy="128" r="13"/><circle class="bd2" cx="160" cy="128" r="13"/><circle class="bd2" cx="115" cy="214" r="13"/><text class="nm" x="115" y="160" text-anchor="middle">MyoWare</text><text class="sm" x="115" y="176" text-anchor="middle">2.0</text><rect class="bd2" x="178" y="108" width="44" height="88" rx="5"/><circle class="pn" cx="213" cy="124" r="3.2"/><text class="pl" x="206" y="128" text-anchor="end">VIN</text><circle class="pn" cx="213" cy="140" r="3.2"/><text class="pl" x="206" y="144" text-anchor="end">GND</text><circle class="pn" cx="213" cy="156" r="3.2"/><text class="pl" x="206" y="160" text-anchor="end">ENV</text><circle class="pn" cx="213" cy="172" r="3.2"/><text class="pl" x="206" y="176" text-anchor="end">RECT</text><circle class="pn" cx="213" cy="188" r="3.2"/><text class="pl" x="206" y="192" text-anchor="end">RAW</text><rect class="bd" x="620" y="250" width="150" height="104" rx="8"/><rect class="bd2" x="690" y="232" width="56" height="20" rx="3"/><circle class="pn" cx="704" cy="242" r="4.5"/><circle class="pn" cx="732" cy="242" r="4.5"/><text class="pl" x="704" y="224" text-anchor="middle">VIN+</text><text class="pl" x="732" y="224" text-anchor="middle">VIN−</text><text class="nm" x="710" y="312" text-anchor="middle">INA219</text><circle class="pn" cx="630" cy="272" r="3.6"/><text class="pl" x="658" y="276" text-anchor="middle">VCC</text><circle class="pn" cx="630" cy="290" r="3.6"/><text class="pl" x="658" y="294" text-anchor="middle">GND</text><circle class="pn" cx="630" cy="308" r="3.6"/><text class="pl" x="658" y="312" text-anchor="middle">SCL</text><circle class="pn" cx="630" cy="326" r="3.6"/><text class="pl" x="658" y="330" text-anchor="middle">SDA</text><rect class="bd" x="230" y="470" width="380" height="140" rx="8"/><circle class="pn" cx="242" cy="492" r="3.2"/><text class="pl" x="266" y="496" text-anchor="middle">GND</text><circle class="pn" cx="242" cy="508" r="3.2"/><text class="pl" x="266" y="512" text-anchor="middle">OE</text><circle class="pn" cx="242" cy="524" r="3.2"/><text class="pl" x="266" y="528" text-anchor="middle">SCL</text><circle class="pn" cx="242" cy="540" r="3.2"/><text class="pl" x="266" y="544" text-anchor="middle">SDA</text><circle class="pn" cx="242" cy="556" r="3.2"/><text class="pl" x="266" y="560" text-anchor="middle">VCC</text><circle class="pn" cx="242" cy="572" r="3.2"/><text class="pl" x="266" y="576" text-anchor="middle">V+</text><rect class="bd2" x="405" y="452" width="58" height="22" rx="3"/><circle class="pn" cx="420" cy="463" r="4.5"/><circle class="pn" cx="448" cy="463" r="4.5"/><text class="pl" x="420" y="444" text-anchor="middle">V+</text><text class="pl" x="448" y="444" text-anchor="middle">GND</text><circle class="pn" cx="310" cy="566" r="2.8"/><circle class="pn" cx="310" cy="579" r="2.8"/><circle class="pn" cx="310" cy="592" r="2.8"/><circle class="pn" cx="327" cy="566" r="2.8"/><circle class="pn" cx="327" cy="579" r="2.8"/><circle class="pn" cx="327" cy="592" r="2.8"/><circle class="pn" cx="344" cy="566" r="2.8"/><circle class="pn" cx="344" cy="579" r="2.8"/><circle class="pn" cx="344" cy="592" r="2.8"/><circle class="pn" cx="361" cy="566" r="2.8"/><circle class="pn" cx="361" cy="579" r="2.8"/><circle class="pn" cx="361" cy="592" r="2.8"/><circle class="pn" cx="378" cy="566" r="2.8"/><circle class="pn" cx="378" cy="579" r="2.8"/><circle class="pn" cx="378" cy="592" r="2.8"/><circle class="pn" cx="395" cy="566" r="2.8"/><circle class="pn" cx="395" cy="579" r="2.8"/><circle class="pn" cx="395" cy="592" r="2.8"/><circle class="pn" cx="412" cy="566" r="2.8"/><circle class="pn" cx="412" cy="579" r="2.8"/><circle class="pn" cx="412" cy="592" r="2.8"/><circle class="pn" cx="429" cy="566" r="2.8"/><circle class="pn" cx="429" cy="579" r="2.8"/><circle class="pn" cx="429" cy="592" r="2.8"/><circle class="pn" cx="446" cy="566" r="2.8"/><circle class="pn" cx="446" cy="579" r="2.8"/><circle class="pn" cx="446" cy="592" r="2.8"/><circle class="pn" cx="463" cy="566" r="2.8"/><circle class="pn" cx="463" cy="579" r="2.8"/><circle class="pn" cx="463" cy="592" r="2.8"/><circle class="pn" cx="480" cy="566" r="2.8"/><circle class="pn" cx="480" cy="579" r="2.8"/><circle class="pn" cx="480" cy="592" r="2.8"/><circle class="pn" cx="497" cy="566" r="2.8"/><circle class="pn" cx="497" cy="579" r="2.8"/><circle class="pn" cx="497" cy="592" r="2.8"/><circle class="pn" cx="514" cy="566" r="2.8"/><circle class="pn" cx="514" cy="579" r="2.8"/><circle class="pn" cx="514" cy="592" r="2.8"/><circle class="pn" cx="531" cy="566" r="2.8"/><circle class="pn" cx="531" cy="579" r="2.8"/><circle class="pn" cx="531" cy="592" r="2.8"/><circle class="pn" cx="548" cy="566" r="2.8"/><circle class="pn" cx="548" cy="579" r="2.8"/><circle class="pn" cx="548" cy="592" r="2.8"/><circle class="pn" cx="565" cy="566" r="2.8"/><circle class="pn" cx="565" cy="579" r="2.8"/><circle class="pn" cx="565" cy="592" r="2.8"/><text class="pl" x="310" y="558" text-anchor="middle">CH0</text><text class="nm" x="465" y="518" text-anchor="middle">PCA9685</text><text class="sm" x="465" y="534" text-anchor="middle">16-channel PWM</text><rect class="bd" x="672" y="500" width="136" height="74" rx="6"/><rect class="bd2" x="660" y="528" width="12" height="18" rx="3"/><rect class="bd2" x="808" y="528" width="12" height="18" rx="3"/><circle class="bd" cx="700" cy="537" r="20"/><circle class="bd2" cx="700" cy="537" r="6"/><text class="nm" x="766" y="533" text-anchor="middle">MG996R</text><text class="sm" x="766" y="549" text-anchor="middle">servo</text><rect class="bd" x="840" y="88" width="120" height="62" rx="8"/><rect class="bd2" x="862" y="102" width="30" height="30" rx="4"/><text class="nm" x="925" y="116" text-anchor="middle">Buck</text><text class="sm" x="925" y="132" text-anchor="middle">to 5 V</text><rect class="bd" x="872" y="200" width="56" height="44" rx="8"/><path class="bd2" d="M884 236 L916 210"/><text class="sm" x="862" y="226" text-anchor="end">Switch</text><rect class="bd" x="866" y="290" width="68" height="34" rx="6"/><path class="bd2" d="M876 307 L924 307"/><text class="sm" x="858" y="311" text-anchor="end">10 A fuse</text><rect class="bd2" x="878" y="366" width="44" height="22" rx="4"/><rect class="bd" x="850" y="396" width="100" height="214" rx="10"/><text class="nm" x="900" y="500" text-anchor="middle">2S LiPo</text><text class="sm" x="900" y="518" text-anchor="middle">7.4 V</text><path class="w-pw" d="M892 396 L892 388"/><path class="w-pw" d="M900 366 L900 324"/><path class="w-pw" d="M900 290 L900 244"/><path class="w-pw" d="M900 200 L900 150"/><circle class="jn" cx="900" cy="175" r="3.2"/><path class="w-pw" d="M910 388 L910 396"/><path class="w-pw" d="M915 366 L915 360 L978 360 L978 120 L960 120"/><path class="w-pw" d="M840 104 L812 104"/><path class="w-pw" d="M812 104 L812 86"/><path class="w-pw" d="M805 86 L819 86"/><text class="nl" x="812" y="80" text-anchor="middle">5V</text><path class="w-pw" d="M840 134 L812 134"/><path class="w-pw" d="M812 134 L812 148"/><path class="w-pw" d="M803 148 L821 148"/><path class="w-pw" d="M806 152 L818 152"/><path class="w-pw" d="M809 156 L815 156"/><path class="w-pw" d="M900 175 L704 175 L704 238"/><path class="w-pw" d="M732 238 L732 228 L800 228 L800 448 L420 448 L420 458"/><path class="w-pw" d="M448 458 L448 452 L480 452"/><path class="w-pw" d="M480 452 L480 466"/><path class="w-pw" d="M471 466 L489 466"/><path class="w-pw" d="M474 470 L486 470"/><path class="w-pw" d="M477 474 L483 474"/><path class="w-pw" d="M227 305 L227 287"/><path class="w-pw" d="M220 287 L234 287"/><text class="nl" x="227" y="281" text-anchor="middle">5V</text><path class="w-pw" d="M245 305 L245 291"/><path class="w-pw" d="M236 291 L254 291"/><path class="w-pw" d="M239 287 L251 287"/><path class="w-pw" d="M242 283 L248 283"/><path class="w-pw" d="M213 124 L234 124"/><path class="w-pw" d="M234 124 L234 106"/><path class="w-pw" d="M227 106 L241 106"/><text class="nl" x="234" y="100" text-anchor="middle">5V</text><path class="w-pw" d="M213 140 L250 140"/><path class="w-pw" d="M250 140 L250 126"/><path class="w-pw" d="M241 126 L259 126"/><path class="w-pw" d="M244 122 L256 122"/><path class="w-pw" d="M247 118 L253 118"/><circle class="pn" cx="598" cy="492" r="3.2"/><text class="pl" x="586" y="496" text-anchor="end">GND</text><circle class="pn" cx="598" cy="508" r="3.2"/><text class="pl" x="586" y="512" text-anchor="end">OE</text><circle class="pn" cx="598" cy="524" r="3.2"/><text class="pl" x="586" y="528" text-anchor="end">SCL</text><circle class="pn" cx="598" cy="540" r="3.2"/><text class="pl" x="586" y="544" text-anchor="end">SDA</text><circle class="pn" cx="598" cy="556" r="3.2"/><text class="pl" x="586" y="560" text-anchor="end">VCC</text><circle class="pn" cx="598" cy="572" r="3.2"/><text class="pl" x="586" y="576" text-anchor="end">V+</text><path class="w-pw" d="M598 556 L632 556"/><path class="w-pw" d="M632 556 L632 538"/><path class="w-pw" d="M625 538 L639 538"/><text class="nl" x="632" y="532" text-anchor="middle">5V</text><path class="w-pw" d="M598 492 L632 492"/><path class="w-pw" d="M632 492 L632 506"/><path class="w-pw" d="M623 506 L641 506"/><path class="w-pw" d="M626 510 L638 510"/><path class="w-pw" d="M629 514 L635 514"/><path class="w-pw" d="M281 305 L281 272 L626 272"/><path class="w-pw" d="M626 290 L335 290 L335 305"/><path class="w-an" d="M216 156 L317 156 L317 305"/><path class="w-an" d="M216 172 L353 172 L353 305"/><path class="w-an" d="M216 188 L371 188 L371 305"/><path class="w-i2c" d="M281 385 L281 410 L590 410 L590 308 L626 308"/><path class="w-i2c" d="M263 385 L263 420 L600 420 L600 326 L626 326"/><path class="w-i2c" d="M209 385 L209 540 L238 540"/><path class="w-i2c" d="M227 385 L227 524 L238 524"/><path class="w-pw" d="M310 592 L310 628 L727 628 L727 574"/><text class="tg" x="520" y="404">I²C1</text><text class="tg" x="236" y="460">I²C0</text></svg>
+        <div class="key"><span><i style="border-color:var(--ink)"></i>Power</span><span><i style="border-color:var(--green)"></i>I²C</span><span><i style="border-color:var(--green);border-top-style:dashed"></i>Analog EMG</span></div>
+      </figure>
+    </section>
+
+    <div class="next"><a href="build.html">Parts and CAD<small>Back</small></a><a href="understand.html">How the parts are designed<small>Go to Understand it</small></a></div>
+  </div>
+</main>
+<footer><div class="wrap"><span>PandaWare is open-source hardware. Not a medical device.</span><span>Docs and designs <a href="license.html">CC BY 4.0</a>. Firmware <a href="license.html">MIT</a>. <a href="https://github.com/ShreyaSutar-engi/pandaware">Source on GitHub</a>.</span></div></footer>
+</body>
+</html>
